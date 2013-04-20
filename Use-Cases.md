@@ -1,38 +1,51 @@
+Key use cases.
+
 # Interactive Import
 
 * client knows how to import data in one of N formats
 * client lets users choose what data to import 
 * client uses `virtual-repository` to physically access the assets, regardless of provenance
-* client _ingests_ in the repository all the assets which are available to the repository in those formats
-* client _gets_ from repository descriptions of all the ingested assets
-* client shows asset descriptions to users  
-* user chooses given asset from description
-* client uses asset description to import asset
+
+## configure repository
+
+* client creates repository
+* client _ingests_ in repository all assets in relevant formats
 
 ```
---- initialise repository --- 
+static AssetType<?>[] types = new AssetTypes<?>[] {new CSV(),new SDMX()};
+…
 
 VirtualRepository repo = …
 
-CSV csvAssets = …
-SDMX sdmxAssets = …
+repo.ingest(types);
+```
 
-repo.ingest(type1,type2);
+## inspect repository
 
---- build import screen --- 
+* client _gets_ from repository descriptions of all the ingested assets
+* client shows asset descriptions to users  
+
+```
 
 Iterable<Asset> assets = repo.get()
 
 …build screen with assets…
 
---- import asset --- 
+```
+
+## import
+
+* user chooses given asset from description
+* client uses asset description to import asset
+
+```
 
 String assetID = …extract asset id from request...
 String assetTypeName= …extract asset id from request... 
 
-CSV type1 = …reconstitute type from assetTypeName…
+CSV csv = …reconstitute type from assetTypeName…
 
-CSVAsset asset = repository.get(assetId,CSV);
+CSVAsset asset = repository.get(assetId,csv);
 
 …import CSVAsset…
 

@@ -10,18 +10,30 @@
 * client uses asset description to import asset
 
 ```
+--- initialise repository --- 
+
 VirtualRepository repo = …
 
-AssetType type1 = …
-AssetType type2 = …
+CSV csvAssets = …
+SDMX sdmxAssets = …
 
 repo.ingest(type1,type2);
 
+--- build import screen --- 
+
 Iterable<Asset> assets = repo.get()
 
-…build GUI with assets…
+…build screen with assets…
+
+--- import asset --- 
+
+String assetID = …extract asset id from request...
+String assetTypeName= …extract asset id from request... 
+
+CSV type1 = …reconstitute type from assetTypeName…
+
+CSVAsset asset = repository.get(assetId,CSV);
+
+…import CSVAsset…
 
 ```
-
-(tbc)
-    

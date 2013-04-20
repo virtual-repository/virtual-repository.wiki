@@ -37,12 +37,22 @@ Iterable<Asset> assets = repo.get()
 ```
 
 String id = …extract asset id from request...
-String typeName= …extract asset id from request... 
 
-CSV type = …reconstitute type from typeName…
+Asset asset = repository.get(id);
 
-CSVAsset csv = repository.get(assetId,type);
+switch (asset.type()) {
+  
+  case CSV.TYPE :
+     CSVAsset csv = (CSVAsset) asset;
+     …import csv…
+    break;
 
-…import csv…
+  case SDMX.TYPE :
+     SDMXAsset sdmx = (SDMXAsset) asset;
+     …import sdmx…
+
+}
 
 ```
+
+type-analysis is clunky, must do better than that...

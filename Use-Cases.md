@@ -40,19 +40,39 @@ String id = …extract asset id from request...
 
 Asset asset = repository.get(id);
 
-switch (asset.type()) {
-  
-  case CSV.TYPE :
+if (asset instanceof CSVAsset) {
      CSVAsset csv = (CSVAsset) asset;
      …import csv…
-    break;
-
-  case SDMX.TYPE :
-     SDMXAsset sdmx = (SDMXAsset) asset;
-     …import sdmx…
-
 }
+else if (asset instanceof SDMXAsset) {
+    SDMXAsset sdmx = (SDMXAsset) asset;
+     …import sdmx…
+} 
 
 ```
 
-type-analysis is clunky, must do better than that...
+* client can use a more elegant alternative to the type analysis above:
+
+```
+
+AssetProcessor<CSVAsset> csvImporter = new AssetProcessor<CSVAsset>() {
+
+   void process(CSVAsset asset) {
+      …import csv…
+   }
+};
+
+AssetProcessor<SDMXAsset> sdmxImporter = new AssetProcessor<SDMXAsset>() {…}
+
+ProcessorRegistry.add(new CSV(), csvImporter);
+ProcessorRegistry.add(new SDMX(), sdmxImporter);
+
+…
+
+String id = …extract asset id from request...
+
+Asset asset = repository.get(id);
+
+ProcessorRegistry.process(asset);
+
+```

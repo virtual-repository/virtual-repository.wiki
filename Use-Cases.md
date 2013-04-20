@@ -51,7 +51,7 @@ else if (asset instanceof SDMXAsset) {
 
 ```
 
-* client can use a more elegant alternative to the type analysis above:
+* as a more elegant alternative to the type analysis above, client registers type-specific `AssetProcessor`s with `ProcessorRegistry` at initialisation time:
 
 ```
 
@@ -62,13 +62,15 @@ AssetProcessor<CSVAsset> csvImporter = new AssetProcessor<CSVAsset>() {
    }
 };
 
-AssetProcessor<SDMXAsset> sdmxImporter = new AssetProcessor<SDMXAsset>() {…}
+AssetProcessor<SDMXAsset> sdmxImporter = …repeat for SDMX …
 
 ProcessorRegistry.add(new CSV(), csvImporter);
 ProcessorRegistry.add(new SDMX(), sdmxImporter);
+```
 
-…
+* client then dispatches assets to `ProcessorRegistry` at import time
 
+```
 String id = …extract asset id from request...
 
 Asset asset = repository.get(id);

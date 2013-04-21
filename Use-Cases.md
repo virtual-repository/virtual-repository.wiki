@@ -4,24 +4,22 @@ Key use cases.
 
 * client knows how to import data in one of N formats
 * client lets users choose what data to import 
-* client uses `virtual-repository` to physically access the assets, regardless of provenance
+* client uses `virtual-repository` to physically access the data, regardless of provenance
 
 ***
 
-* client creates repository
-* client _ingests_ in repository all assets in relevant formats
+* client creates `VirtualRepository` and ingests all relevant `AssetType`s, e.g.:
 
 ```
 VirtualRepository repo = …
 
 repo.ingest(new CSV(),new SDMX());
-```
-
-* client _gets_ from repository descriptions of all the ingested assets
-* client shows asset descriptions to users  
 
 ```
 
+* client obtains from repository descriptions for all the ingested `Asset`s, and shows them to users:  
+
+```
 Iterable<Asset> assets = repo.get()
 
 …build screen with assets…
@@ -48,7 +46,8 @@ else if (asset instanceof SDMXAsset) {
 
 ```
 
-* in alternative to the type analysis above: client registers `AssetProcessor`s with a `ProcessorRegistry` at initialisation time:
+* in alternative to the type analysis above: 
+* at initialisation time, client configures `AssetProcessor`s for the relevant types:
 
 ```
 
@@ -61,17 +60,18 @@ AssetProcessor<CSVAsset> csvImporter = new AssetProcessor<CSVAsset>() {
 
 AssetProcessor<SDMXAsset> sdmxImporter = …repeat for SDMX …
 
-ProcessorRegistry.add(new CSV(), csvImporter);
-ProcessorRegistry.add(new SDMX(), sdmxImporter);
+Processors.add(new CSV(), csvImporter);
+Processors.add(new SDMX(), sdmxImporter);
+
 ```
 
-* at import time, client dispatches assets to `ProcessorRegistry` which calls back the `AnnotationProcessor` associated with the type of the assets: 
+* at import time, client simply dispatches assets to the `Processors`: 
 
 ```
 String id = …extract asset id from request...
 
 Asset asset = repository.get(id);
 
-ProcessorRegistry.process(asset);
+Processors.process(asset);
 
 ```

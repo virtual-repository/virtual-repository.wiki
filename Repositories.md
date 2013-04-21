@@ -7,14 +7,23 @@ Main components:
 
 #  The `Repositories` class
 
-* `Repositories` can load `Repository` implementations from the classpath.
- * the standard `ServiceLoader` mechanism can be used for classpath discovery.
- * clients can add a relevant `Repository` without recompilation, only a restart/reload.  
+`Repository`s can be loaded from the classpath.
+
+* the standard `ServiceLoader` mechanism can be used for classpath discovery.
+* clients can add a relevant `Repository` without recompilation, only a restart/reload.  
  
-* `Repository` s can also be explicitly added to `Repositories`. 
- * this supports testing and _may_ support dynamic configuration scenarios (currently unforeseen).
+`Repository`s can also be explicitly added. 
+* this supports testing and _may_ support dynamic configuration scenarios (currently unforeseen).
 
 
-* whether loaded or added, `Repository`s must be uniquely named.
- * `Repository` with the same name of previously loaded/added `Repository` will not be loaded/added.
- * to promote uniqueness, `Repository` names are `Qname`s.
+Whether loaded or added, `Repository`s must be uniquely named.
+* `Repository` with the same name of previously loaded/added `Repository` will not be loaded/added.
+
+`Repository`s can be looked up by name.
+* to promote uniqueness, `Repository` names are `Qname`s.
+
+`Repository`s can be listed.
+
+`Repository`s can be listed by `AssetType`.
+* all those that can produce assets of a given type.
+* all those that can accept assets of a given type.

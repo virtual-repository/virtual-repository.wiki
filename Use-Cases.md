@@ -12,12 +12,9 @@ Key use cases.
 * client _ingests_ in repository all assets in relevant formats
 
 ```
-static AssetType<?>[] types = new AssetTypes<?>[] {new CSV(),new SDMX()};
-…
-
 VirtualRepository repo = …
 
-repo.ingest(types);
+repo.ingest(new CSV(),new SDMX());
 ```
 
 * client _gets_ from repository descriptions of all the ingested assets

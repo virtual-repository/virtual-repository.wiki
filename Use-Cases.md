@@ -13,7 +13,10 @@ Key use cases.
 ```
 VirtualRepository repo = …
 
-repo.ingest(new CSV(),new SDMX());
+AssetType<CSVAsset> csvTpe = …
+AssetType<SDMXAsset> sdmxTpe = …
+
+repo.ingest(csvType,sdmxType);
 
 ```
 
@@ -60,8 +63,8 @@ AssetProcessor<CSVAsset> csvImporter = new AssetProcessor<CSVAsset>() {
 
 AssetProcessor<SDMXAsset> sdmxImporter = …repeat for SDMX …
 
-Processors.add(new CSV(), csvImporter);
-Processors.add(new SDMX(), sdmxImporter);
+Processors.add(csvType, csvImporter);
+Processors.add(sdmxType, sdmxImporter);
 
 ```
 

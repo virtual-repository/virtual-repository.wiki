@@ -51,7 +51,7 @@ else if (asset instanceof SDMXAsset) {
 
 ```
 
-* as a more elegant alternative to the type analysis above, client registers type-specific `AssetProcessor`s with `ProcessorRegistry` at initialisation time:
+* in alternative to the type analysis above: client registers `AssetProcessor`s with a `ProcessorRegistry` at initialisation time:
 
 ```
 
@@ -68,7 +68,7 @@ ProcessorRegistry.add(new CSV(), csvImporter);
 ProcessorRegistry.add(new SDMX(), sdmxImporter);
 ```
 
-* client then dispatches assets to `ProcessorRegistry` at import time
+* at import time, client dispatches assets to `ProcessorRegistry` which calls back the `AnnotationProcessor` associated with the type of the assets: 
 
 ```
 String id = …extract asset id from request...

@@ -3,17 +3,19 @@
 * it is used by the `VirtualRepository` to obtain `Repositories`.
 * it _may_ be used by clients to configure the `VirtualRepository`.
 
--) can load `Repository`s from the classpath.
+It can load `Repository`s from the classpath.
 
 * the standard `ServiceLoader` mechanism can be used for classpath discovery.
 * clients can add a `Repository` without recompilation, only a restart/reload.  
  
--) can take `Repository`s from clients. 
+It can can take `Repository`s from clients. 
+
 * this supports testing and _may_ support dynamic configuration scenarios (currently unforeseen).
 
--) requires `Repository`s to be uniquely named.
-* won't load/add a `Repository` with an existing name. 
+It requires `Repository`s to be uniquely named.
 
--) can return all loaded/added `Repository`s.
+* won't load/add a `Repository` with an existing name.
 
--) can return `Repository`s by name.
+It can return all loaded/added `Repository`s.
+
+It can return `Repository`s by name.

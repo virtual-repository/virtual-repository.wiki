@@ -1,6 +1,6 @@
 `Repositories` is a manager of `Repository`s.
 
-* it is used by the `VirtualRepository` to obtain `Repositories`.
+* it is used by the `VirtualRepository` to obtain `Repository`s.
 * it _may_ be used by clients to configure the `VirtualRepository`.
 
 It can load `Repository`s from the classpath.

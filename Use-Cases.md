@@ -78,3 +78,5 @@ Asset asset = repository.get(id);
 Processors.process(asset);
 
 ```
+
+**TODO**: how client consumes `CSVAsset`, in particular how it obtains the data.

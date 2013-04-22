@@ -1,4 +1,4 @@
-`Repositories` is a manager of `Repositories`.
+`Repositories` is a manager of `Repository`s.
 
 * it is used by the `VirtualRepository` to obtain `Repositories`.
 * it _may_ be used by clients to configure the `VirtualRepository`.

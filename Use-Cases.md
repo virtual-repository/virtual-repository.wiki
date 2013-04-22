@@ -80,3 +80,14 @@ Processors.process(asset);
 ```
 
 **TODO**: how client consumes `CSVAsset`, in particular how it obtains the data.
+
+
+# Interactive Publish
+
+* client knows how to convert the data in one of N formats
+* client lets users choose target repository, where each target accepts data in one of the formats
+* client uses `virtual-repository` to physically transfer the converted data to target repository
+
+***
+
+**TODO**

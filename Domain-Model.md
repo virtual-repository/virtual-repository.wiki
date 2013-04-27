@@ -1,15 +1,29 @@
-A few domain concepts first.
+Domain concepts and their implementation in objects.
 
-# Core Concepts
+# Domain Concepts
 
-A **repository** is a service that ingests and disseminates assets of one or more types. Typically, it is a network service.
+* a **repository** is a service that can ingest and disseminate assets of one or more types. Typically, it is a network service.
 
-An **asset** is a dataset that can be exchanged between repositories and their clients. 
+* an **asset** is a dataset that can be exchanged between repositories and their clients. 
 
-Assets that move from clients to repositories are **published** by clients and **ingested** by repositories. Publication reflects the perspective of clients, who initiate the exchange. Ingestion reflects the perspective of repositories. Publication requires ingestion.
+* assets that move from clients to repositories are **published** by clients and **ingested** by repositories. Publication reflects the perspective of clients, who initiate the exchange. Ingestion reflects the perspective of repositories. Publication implies ingestion.
 
-Assets that move from repositories to clients are **disseminated** by repositories and **imported** by clients. Import reflects the perspective of clients, who initiate the exchange. Dissemination reflects the perspective of repositories. Import requires dissemination.
+* assets that move from repositories to clients are **disseminated** by repositories and **imported** by clients. Import reflects the perspective of clients, who initiate the exchange. Dissemination reflects the perspective of repositories. Import implies dissemination.
 
-An **asset type** is an exchange format for assets. 
+* an **asset type** is an exchange format for assets. 
 
-An **import type** or a **publication type** is a type with which assets are imported or published by clients. An **ingestion type** or a **dissemination type** is a type with which assets are ingested or disseminated by repositories. In loosely-coupled architectures, these types may differ. 
+* an **import type** or a **publication type** is a type with which assets can be imported or published by clients. Clients may support multiple import and publication types.
+
+* an **ingestion type** or a **dissemination type** is a type with which assets can be ingested or disseminated by repositories. Repositories may support multiple ingestion and dissemination types.
+
+* publication types and ingestion types may differ. 
+
+* import types and dissemination types may differ. 
+
+* an **asset API** is a language type for asset data. An asset of a given type can be processed with one or more APIs.
+
+# Domain Objects
+
+* `Repository`s have names, properties, zero or more `Reader`s, zero or more `Writer`s. 
+
+* `Reader`s find `Asset`s of a given `AssetType` and can fetch their data in a given API.

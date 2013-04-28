@@ -24,6 +24,23 @@ Domain concepts and their implementation in objects.
 
 # Domain Objects
 
-* `Repository`s have names, properties, zero or more `Reader`s, zero or more `Writer`s. 
+* `VirtualRepository`s have `Repositories`. They can ingest `Assets` of given `AssetType`s and return them.
 
-* `Reader`s find `Asset`s of a given `AssetType` and can fetch their data in a given API.
+* `Asset`s have an identifier, a name, an `AssetType`, a `Repository`, optional `Properties`, and optional data. 
+
+* `AssetTypes` have a name.
+
+* `Repositories`s are mutable collections of `Repository`s, which they can discover.
+
+* `Repository`s have a name, optional `Properties`, optional `Reader`s, and optional `Writer`s. 
+
+* `Reader`s find in their `Repository`s `Asset`s of a given `AssetType`. They can yield their data with a given API;
+
+* `Writer`s publish in their `Repository`s the data of `Asset`s of a given `AssetType`. They expect data with a given API;
+
+* `Properties` are mutable collections of `Property`s. 
+
+* `Property`s have a name, a value, and an optional description. 
+
+* `RepositoryManager`s can query `Repository`s for `Reader`s and `Writer`s for given `AssetType`s and APIs.
+

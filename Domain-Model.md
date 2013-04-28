@@ -4,7 +4,7 @@ Domain concepts and their implementation in objects.
 
 * a **repository** is a service that can ingest and disseminate assets of one or more types. Typically, it is a network service.
 
-* an **asset** is a dataset that can be exchanged between repositories and their clients. 
+* an **asset** is a dataset that can be exchanged between repositories and their clients. Assets have metadata and data.
 
 * assets that move from clients to repositories are **published** by clients and **ingested** by repositories. Publication reflects the perspective of clients, who initiate the exchange. Ingestion reflects the perspective of repositories. Publication implies ingestion.
 
@@ -14,7 +14,7 @@ Domain concepts and their implementation in objects.
 
 * an **import type** or a **publication type** is a type with which assets can be imported or published by clients. Clients may support multiple import and publication types.
 
-* an **ingestion type** or a **dissemination type** is a type with which assets can be ingested or disseminated by repositories. Repositories may support multiple ingestion and dissemination types.
+* an **ingestion type** or a **dissemination type** is a type with which assets can be ingested or disseminated by repositories. Repositories support at least one ingestion type and one dissemination types, they may support more of each.
 
 * publication types and ingestion types may differ. 
 

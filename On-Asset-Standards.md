@@ -1,4 +1,3 @@
-
 The `virtual-repository` promotes loose coupling by mediating exchange of data assets between clients and repositories in standard formats. By _standard_ we mean a data representation that:
 
 * is appropriate to the semantics of the content of assets;
@@ -24,6 +23,8 @@ Standards can be defined as exchange or storage formats (e.g. CSV), data languag
 
 * the content of an asset which is made available in a given standard can still be presented with a number of different APIs. 
 
-* a plugin that supports a given standard must support at least one such API. For example, the content of a CSV asset may be presented as an `InputStream` of characters, or as a custom API.
+* a plugin that supports a given standard must support at least one such API. For each standard, we then identify an API that all plugins that support that standard should support, the so-called _base API_. For example, the base API for CSV asset may be an `InputStream` of characters. 
 
-tbc...
+* Plugins may and typically will pull or push asset content over the network under _dissemination APIs_ and _ingestion API_, respectively. For example, the dissemination/ingestion API of plugins for RDBMS-based repository services (e.g. RTMS) may be JDBC-based, or they may be based on custom object models supported by repository-specific client libraries used by the plugins (e.g. as for RTMS client APIs). 
+
+* clients may support _additional APIs_ for a given standard. However, additional APIs place in principle additional dependencies on the classpath of the client. This may be problematic whenever these dependencies are not to be used by clients, or used in the same version. Accordingly, plugins should support additional APIs if doing so offers significant transparencies to potential clients of those APIs. For example, supporting a 3rd party API for CSV data such as `open-csv` is unlikely to offer such transparencies, as clients may easily feed the `InputStream` base API to the 3rd party API. 

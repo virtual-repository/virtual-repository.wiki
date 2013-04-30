@@ -6,6 +6,8 @@ The `virtual-repository` promotes loose coupling by mediating exchange of data a
 
 Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, of course, and we have nothing to gain from arbitrary drawing them.
 
+We discuss here how to represent standards in `virtual-repository`, both in terms of APIs for metadata and content APIs.   
+
 # Representing Standards
 
 * we model assets as `Asset` implementations. Specifically, any such implementation describes assets available in a given standard. 

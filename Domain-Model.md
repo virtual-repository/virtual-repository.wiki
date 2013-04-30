@@ -24,23 +24,22 @@ Domain concepts and their implementation in objects.
 
 # Domain Objects
 
-* `VirtualRepository`s have `Repositories`. They can ingest `Assets` of given `AssetType`s and return them.
+* `VirtualRepository`s have `RepositoryServices`. They can discover `Assets` of given `AssetType`s and return them. They can retrieve the data of `Asset`s under a given API, and they can publish an `Asset`s with their data.
 
-* `Asset`s have an identifier, a name, an `AssetType`, a `Repository`, optional `Properties`, and optional data. 
+* `Asset`s have an identifier, a name, an `AssetType`, a `Repository`, and optional `Properties`;
 
-* `AssetTypes` have a name.
+* `AssetTypes` have a name;
 
-* `Repositories`s are mutable collections of `Repository`s, which they can discover.
+* `Repositories`s are mutable collections of `RepositoryServices`s, which they can discover;
 
-* `Repository`s have a name, optional `Properties`, optional `Reader`s, and optional `Writer`s. 
+* `RepositoryServices`s have a name, optional `Properties`, a `Browser`, optional `Reader`s, and optional `Writer`s;
 
-* `Reader`s find in their `Repository`s `Asset`s of a given `AssetType`. They can yield their data with a given API;
+* `Browser`s are bound to a `RepositoryService` and discover `Asset`s of given `AssetType`s that are available through those services;
 
-* `Writer`s publish in their `Repository`s the data of `Asset`s of a given `AssetType`. They expect data with a given API;
+* `Reader`s are bound to a `RepositoryService` and retrieve under a given API the data of `Asset`s of a given `AssetType` which are available through that service;
+
+* `Writer`s are bound to a `RepositoryService` and publish `Asset`s of a given `AssetType` through that service, expecting data under a given API;
 
 * `Properties` are mutable collections of `Property`s. 
 
 * `Property`s have a name, a value, and an optional description. 
-
-* `RepositoryManager`s can query `Repository`s for `Reader`s and `Writer`s for given `AssetType`s and APIs.
-

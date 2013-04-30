@@ -8,19 +8,19 @@ Key use cases.
 
 ***
 
-* client creates `VirtualRepository` and ingests all relevant `AssetType`s, e.g.:
+* client creates `VirtualRepository` and discover all relevant `AssetType`s, e.g.:
 
 ```
 VirtualRepository repo = …
 
-AssetType<CSVAsset> csvTpe = …
-AssetType<SDMXAsset> sdmxTpe = …
+AssetType<CSV> csvTpe = …
+AssetType<SDMX> sdmxTpe = …
 
-repo.ingest(csvType,sdmxType);
+discover(csvType,sdmxType);
 
 ```
 
-* client obtains from repository descriptions for all the ingested `Asset`s, and shows them to users:  
+* client obtains from repository all the discovered `Asset`s, and shows them to users:  
 
 ```
 Iterable<Asset> assets = repo.get()
@@ -29,65 +29,87 @@ Iterable<Asset> assets = repo.get()
 
 ```
 
-* user chooses given asset from description
-* client uses asset description to import asset
+* user chooses given asset 
+* client retrieves asset data
 
 ```
 
 String id = …extract asset id from request...
 
-Asset asset = repository.get(id);
+Asset asset = repository.lookup(id);
 
-if (asset instanceof CSVAsset) {
-     CSVAsset csv = (CSVAsset) asset;
-     …import csv…
-}
-else if (asset instanceof SDMXAsset) {
-    SDMXAsset sdmx = (SDMXAsset) asset;
-     …import sdmx…
+SomeAPI data = repository.retrieve(asset,SomeAPI.class);
+
+if (asset instanceof CSV)
+    clientimportCSV((CSV) asset,data);  // a client function
+
+else if (asset instanceof SDMX) {
+   clientimport((SDMX) asset,data);     // a client function
 } 
 
 ```
 
-* in alternative to the type analysis above: 
-* at initialisation time, client configures `AssetProcessor`s for the relevant types:
-
-```
-
-AssetProcessor<CSVAsset> csvImporter = new AssetProcessor<CSVAsset>() {
-
-   void process(CSVAsset asset) {
-      …import csv…
-   }
-};
-
-AssetProcessor<SDMXAsset> sdmxImporter = …repeat for SDMX …
-
-Processors.add(csvType, csvImporter);
-Processors.add(sdmxType, sdmxImporter);
-
-```
-
-* at import time, client simply dispatches assets to the `Processors`: 
-
-```
-String id = …extract asset id from request...
-
-Asset asset = repository.get(id);
-
-Processors.process(asset);
-
-```
-
-**TODO**: how client consumes `CSVAsset`, in particular how it obtains the data.
-
-
 # Interactive Publish
 
-* client knows how to convert the data in one of N formats
+* client knows how to transform the data in one of N formats
 * client lets users choose target repository, where each target accepts data in one of the formats
-* client uses `virtual-repository` to physically transfer the converted data to target repository
+* client uses `virtual-repository` to publish the transformed data to target repository
 
 ***
 
-**TODO**
+* client retrieves all available `RepositoryService`s and shows them to user along with publishable assets
+
+```
+
+VirtualRepository repository = …
+
+Repositories services = repository.services();
+
+…build screen with services and assets…
+
+```
+
+* user chooses a repository service and an asset to publish
+* client lookups asset and service
+
+```
+
+String id = …extract asset id from request...
+QName service = …extract service name from request…
+
+ClientAsset clientAsset = clientlookup(id);        // a client function, a client type
+RepositoryService service = repository.services().lookup(name);
+
+```
+
+* client builds `Asset` to publish:
+
+```
+
+String id = …   //an identifier for the new asset
+QName name = …   //a name for the new asset
+CSV asset = new CSV(id,name,service); 
+
+```
+
+* optionally, client configures publication properties on `Asset` to publish:
+
+```
+asset.properties().add(...) ;
+... 
+
+```
+
+* client transforms data in given API:
+
+```
+SomeAPI data = transform(clientAsset);    // a client function
+
+```
+
+* client publishes transformed data:
+
+```
+repository.publish(asset, data); 
+
+```

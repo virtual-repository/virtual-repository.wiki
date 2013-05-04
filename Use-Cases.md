@@ -11,6 +11,7 @@ Key use cases.
 
 ***
 
+
 * client creates a `VirtualRepository` and discovers all the codelists he can import, e.g.:
 
 ```
@@ -55,13 +56,15 @@ else if (asset instanceof SdmxCodelist) {
 
 ```
 
-*
-
 # Interactive Publish
 
-* client knows how to transform the data in one of N formats
-* client lets users choose target repository, where each target accepts data in one of the formats
-* client uses `virtual-repository` to publish the transformed data to target repository
+* client deals with assets of a given semantics, say codelists;
+* client knows how to transform code lists in one of N publication types, say CSV and SDMX;
+* client configures and deploys `virtual-repository` plugins for a couple of repositories that contains code lists, where the plugins can ingest the codelists in CSV and/or SDMX;
+* at run-time, client uses `VirtualRepository` to discover the repositories and shows them to user along with publishable codelists;
+* user picks a codelist and a repository;
+* client transforms the codelist in one of the publication types supported by the target repository
+* client uses `VirtualRepository` to publish the transformed codelist in target repository
 
 ***
 

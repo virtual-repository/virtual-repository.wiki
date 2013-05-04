@@ -18,9 +18,7 @@ This is all well and good, but it takes more than technical arguments to get the
 
 Want to know more? 
 
-Check out first the [[domain concepts|Domain Concepts]] behind the Virtual Repository: assets, asset types, repository services, import, publish, ingest, disseminate, etc. This is the world view that the Virtual Repository wants clients and plugins to share. 
-
-Once you've done that, you may want to:
+Check out first the [[domain concepts|Domain Concepts]] behind the Virtual Repository: assets, asset types, repository services, import, publish, ingest, disseminate, etc. This is the world view that the Virtual Repository wants clients and plugins to share. Once you've done that, you may want to:
 
 * find out we mean by [[standards|Asset Standards]], and how we represent them to make clients and repository services talk to each other;
 * tbc...

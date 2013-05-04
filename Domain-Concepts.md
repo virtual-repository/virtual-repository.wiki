@@ -1,4 +1,4 @@
-From the `virtual-repository` perspective the world is made of the following things:
+From the perspective of the `virtual-repository` the world is made of the following things:
 
 * a **repository** is a service that can ingest and disseminate assets of one or more types. Typically it is a network service, i.e. exposes remote APIs for ingestion and/or dissemination.
 

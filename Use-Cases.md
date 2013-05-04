@@ -2,52 +2,60 @@ Key use cases.
 
 # Interactive Import
 
-* client knows how to import data in one of N formats
-* client lets users choose what data to import 
-* client uses `virtual-repository` to physically access the data, regardless of provenance
+* client deals with assets of a given semantics, say codelists;
+* client knows how to import codelists in one of N formats, say CSV and SDMX; 
+* client configures and deploys `virtual-repository` plugins for a couple of repositories that contains code lists, where the plugins can disseminate the codelists in CSV and/or SDMX;
+* at run-time, client uses `VirtualRepository` to physically discover codelists from the repositories, and presents them to users;
+* user chooses a codelist and the client uses `VirtualRepository` to fetch its content;
+* client imports the fetched codelist;
 
 ***
 
-* client creates `VirtualRepository` and discover all relevant `AssetType`s, e.g.:
+* client creates a `VirtualRepository` and discovers all the codelists he can import, e.g.:
 
 ```
 VirtualRepository repo = …
 
-AssetType<CSV> csvTpe = …
-AssetType<SDMX> sdmxTpe = …
+AssetType<CsvCodelist> csvs = CsvCodelist.type;
+AssetType<SdmxCodelist> sdmxs = SdmxCodelist.type;
 
-discover(csvType,sdmxType);
-
-```
-
-* client obtains from repository all the discovered `Asset`s, and shows them to users:  
+Iterable<? extends Asset> codelists = repo.discover(csvType,sdmxType);
 
 ```
-Iterable<Asset> assets = repo.get()
 
+* client obtains builds a screen with the discovered codelists, and shows them to users:  
+
+```
 …build screen with assets…
 
 ```
 
-* user chooses given asset 
-* client retrieves asset data
+* user chooses a given codelist 
+* client retrieves codelist metadata:
 
 ```
 
-String id = …extract asset id from request...
+String id = …extract codelist id from request...
 
 Asset asset = repository.lookup(id);
 
-SomeAPI data = repository.retrieve(asset,SomeAPI.class);
+```
 
-if (asset instanceof CSV)
-    clientimportCSV((CSV) asset,data);  // a client function
+* client retrieves codelist content under type-specific APIs, knowing that any plugin that supports a given type will need to support those APIs:
 
-else if (asset instanceof SDMX) {
-   clientimport((SDMX) asset,data);     // a client function
+```
+if (asset instanceof CSVCodelist) {
+    Table table = repository.retrieve(asset,Table.class)
+    clientimportCSV((CSVCodelist) asset,table);  // a client function
+}
+else if (asset instanceof SdmxCodelist) {
+   SdmxBeans beans = repository.retrieve(asset,SdmxBeans.class)
+   clientimport((SdmxCodelist) asset,beans);     // a client function
 } 
 
 ```
+
+*
 
 # Interactive Publish
 

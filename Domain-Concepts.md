@@ -25,3 +25,5 @@ From the perspective of the `virtual-repository` the world is made of the follow
 * in any given exchange between a client and a repository, the import type and the dissemination type may differ. 
 
 * an **asset API** is a language type for the content of an asset. The content of an asset of a given type can be processed by clients or repositories with one or more APIs.
+
+Check out the [[domain objects|Domain Objects]] that model these concepts in code.

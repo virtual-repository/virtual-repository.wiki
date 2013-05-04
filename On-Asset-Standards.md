@@ -1,30 +1,28 @@
-The `virtual-repository` promotes loose coupling by mediating exchange of data assets between clients and repositories in standard formats. By _standard_ we mean a data representation that:
+The `virtual-repository` mediates exchange of data assets between clients and repositories in standard formats. By _standard_ we mean a data representation that:
 
 * is appropriate to the semantics of the content of assets;
-* is widely used in the application domain in which clients and repositories operate;
+* is widely used in the domain in which clients and repositories operate;
 * is therefore adequately served by tools. 
 
-Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, of course, and we have nothing to gain from arbitrary drawing them.
+Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, and we have nothing to gain from drawing them arbitrarily.
 
 We discuss here how to represent standards in `virtual-repository`, both in terms of APIs for metadata and content APIs.   
 
 # Representing Standards
 
-* we model assets as `Asset` implementations. Specifically, any such implementation describes assets available in a given standard. 
+* a standard maps onto an `Asset` implementation. More precisely, any such implementation _describes_ assets available in a given standard. 
 
-* to decouple clients and repositories, `virtual-repository` predefines `Asset` implementations for known standards. Plugins that support a given standard for a given `RepositoryService` must create or consume instances of the corresponding class. For example, `virtual-repository` defines a `CSV` class to describe assets available in the CSV format. All plugins that support CSV create or consume `CSV` instances;
+* to decouple clients and repositories, `virtual-repository` predefines `Asset` implementations for known standards. Plugins that support a given standard for a given `RepositoryService` _must_ create or consume instances of the corresponding `Asset` implementation. For example, `virtual-repository` defines a `CsvAsset` class to describe code lists available in the CSV format. All plugins that support CSV create or consume `CsvAsset` instances;
 
-* an `Asset` class must describe all the properties required to consume an asset which is made available in the corresponding standard. These are the properties that a) the standard does not predefine, i.e. may vary across assets, and b) are not described within the content of individual assets. For example, the CSV class must describe encoding, delimiter character, quoting character, the existence of a header row, and the sequence of column names;
+* an `Asset` class _must_ describe all the properties required to consume an asset which is made available in the corresponding standard. These are the properties that a) the standard does not predefine, i.e. may vary across assets, and b) are not described within the content of individual assets. For example, the `CsvAsset` class must describe encoding, delimiter character, quoting character, the existence of a header row, and the sequence of column names;
 
-**note**: some of the content APIs for that format may already describe this information. For example a custom CSV API may expose the properties listed above. In this case, we tolerate this redundancy because the client may choose a less self-describing API;
-
-* an Asset implementation _may_ also describe additional properties in order to preserve information that would be otherwise lost in that standard. For example, the `CSV` class describes the name of columns as `QName`s, rather than plain strings, thus preserving namespace URIs when these are available. Similarly, `CSV` describes the _type_ of each column, again as a `QName`. Consumers of `CSV` instance may or may not make use of this additional information;
+* an Asset implementation _may_ also describe additional properties in order to preserve information that would be otherwise lost in that standard. For example, the `CsvAsset` class describes the name of columns as `QName`s, rather than plain strings, thus preserving namespace URIs when these are available. Similarly, `CsvAsset` describes the _type_ of each column, again as a `QName`. Consumers of `CsvAsset` instance may or may not make use of this additional information;
   
 # Modelling Standard Content
 
-* the content of an asset which is made available in a given standard can still be presented with a number of different APIs. Plugins that supports a given standard must support at least one such API. 
+* the content of an asset which is made available in a given standard can be presented with a number of different APIs. Plugins that supports a given standard _must_ support at least one such API. 
 
-* clients may also support multiple APIs for a given standard, and at first sight this seems a good service to offer. However, each API pours in principle extra dependencies on the classpath of the client, including indirect dependencies that may be general-purpose hence more prone to clash with client choices (e.g. XML parsers). This may be problematic whenever these dependencies remain unused by clients, or when they force clients to use given version. (Of course, the problem exists when we assume conventional, non-modular deployment environments, OSGi containers would not suffer from it).  
+* clients may also support multiple APIs for a given standard. At first sight this seems a good service to offer. However, each API pours in principle extra dependencies on the classpath of the client, including indirect dependencies that may be general-purpose hence more prone to clash with client choices (e.g. XML parsers). This may be problematic whenever these dependencies remain unused by clients, or when they force clients to use given version. (Of course, the problem exists because we assume conventional, non-modular deployment environments. OSGi containers would not suffer from it, but OSGi containers are not target environments for us).  
 
 * For these reasons, it is wiser to limit API support to APIs that _a)_ are expected to be of common usage, _b)_ are usable by clients only at some effort. These are the so-called _base APIs_, and we expect plugins that support the CSV standard to adopt them. 
 

@@ -6,7 +6,9 @@ The `virtual-repository` mediates exchange of data assets between clients and re
 
 Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, and we have nothing to gain from drawing them arbitrarily.
 
-We discuss here `virtual-repository` represents a standard, both in terms of metadata and content. In the process, we discuss the design rationale behind some of our [[domain objects|Domain Objects]]. Make sure you have given at least a look at our [[domain concepts|Domain Concepts]] first. 
+We discuss here how `virtual-repository` represents standards, both in terms of metadata and content. In the process, we discuss the design rationale behind some of our [[domain objects|Domain Objects]]. Make sure you have given at least a look at our [[domain concepts|Domain Concepts]] first. 
+
+Scroll down for a list of supported standards.
 
 # Representing Standards
 
@@ -36,3 +38,17 @@ We discuss here `virtual-repository` represents a standard, both in terms of met
 * we define the transformation `InputStream`<->`Tabular` in `virtual-repository` itself, so that all plugins can share it and easily derive support from one base API to the other. 
 
 * plugins will rarely use base APIs to pull or push asset content over the network. These are _dissemination APIs_ and _ingestion APIs_ that we will typically be repository-specific. For example, the dissemination/ingestion API of plugins for RDBMS-based repository services (e.g. RTMS) may be JDBC-based, or they may be based on custom object models supported by repository-specific client libraries used by the plugins (e.g. as for RTMS client APIs). We cannot avoid the dependency problem for ingestion and dissemination APIs.
+
+# Supported Standards
+
+## CSV
+
+* abstract implementation: `CsvAsset`;
+* concrete implementation: `CsvCodelist` (type:`CsvCodelist.type`); 
+* base APIs: `InputStream`, `Table`;
+
+## SDMX
+
+* abstract implementation: `SdmxAsset`;
+* concrete implementation: `SdmxCodelist`, (type:`SdmxCodelist.type`); 
+* base APIs: `InputStream`, `SdmxBeans`;

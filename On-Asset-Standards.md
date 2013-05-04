@@ -6,11 +6,11 @@ The `virtual-repository` mediates exchange of data assets between clients and re
 
 Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, and we have nothing to gain from drawing them arbitrarily.
 
-We discuss here how to represent standards in `virtual-repository`, both in terms of APIs for metadata and content APIs.   
+We discuss here how to represent standards in `virtual-repository`, both in terms of APIs for metadata and content APIs. Make sure you have digested the [[domain concepts|Domain Model]] first.  
 
 # Representing Standards
 
-* a standard maps onto an `Asset` implementation. More precisely, any such implementation _describes_ assets available in a given standard. 
+* a standard maps onto an `Asset` implementation. More precisely, any such implementation _describes_ assets available in that standard. 
 
 * to decouple clients and repositories, `virtual-repository` predefines `Asset` implementations for known standards. Plugins that support a given standard for a given `RepositoryService` _must_ create or consume instances of the corresponding `Asset` implementation. For example, `virtual-repository` defines a `CsvAsset` class to describe code lists available in the CSV format. All plugins that support CSV create or consume `CsvAsset` instances;
 

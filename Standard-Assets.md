@@ -1,22 +1,22 @@
 The `virtual-repository` mediates exchange of data assets between clients and repositories in standard formats. By _standard_ we mean a data representation that:
 
-* is appropriate to the semantics of the content of assets;
+* is appropriate to the semantics of the assets;
 * is widely used in the domain in which clients and repositories operate;
-* is therefore adequately served by tools. 
+* is adequately served by tools (e.g. parsers, converters, etc). 
 
-Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, and we have nothing to gain from drawing them arbitrarily.
+Standards can be defined as formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, XML languages, RDF languages, etc), language APIs, or abstract data models. Boundaries between categories are often blurred, and we have nothing to gain from drawing them arbitrarily.
 
-We discuss here how `virtual-repository` represents standards, both in terms of metadata and content. In the process, we discuss the design rationale behind some of our [[domain objects|Domain Objects]]. Make sure you have given at least a look at our [[domain concepts|Domain Concepts]] first. 
+We discuss here how we represent standards in `virtual-repository`, both in terms of asset metadata and asset content. In the process, we discuss the design rationale behind some of our [[domain objects|Domain Objects]]. So make sure you have already given a look at our [[domain concepts|Domain Concepts]]. 
 
-Scroll down for a list of supported standards.
+If instead you want to know what standards we support, scroll down.
 
 # Representing Standards
 
-* a standard maps onto an `Asset` implementation. More precisely, any such implementation _describes_ assets available in that standard. We deal with content separately (see below).
+* we map a standard onto an implementation of the `Asset` interface. More precisely, any such implementation _describes_ assets available in that standard. We deal with the content of assets separately (see below).
 
-* `virtual-repository` predefines `Asset` implementations for known standards. Plugins that support a given standard for a given `RepositoryService` _must_ create or consume instances of the corresponding `Asset` implementation. For example, `virtual-repository` defines a `CsvAsset` class to describe assets available in the CSV format. All plugins that support CSV must create or consume `CsvAsset` instances;
+* we predefine `Asset` implementations for known standards. Plugins that support a given standard _must_ create or consume instances of the corresponding `Asset` implementation. For example, we define a `CsvAsset` class to describe assets made available in the CSV format. All plugins that support CSV must create or consume `CsvAsset` instances;
 
-* but most standards can represents assets with very different semantics. For example, CSV may represent a broad range of semantics and, depending on their `RepositoryService`, individual plugins may be able to discover, retrieve and publish both CSV assets that represent code lists and CSV assets that represent terminologies. Thus `CsvAsset` is too broad a type for a client that uses those plugins only for codelists. We then make `CsvAsset` abstract, and subclass it as per the semantics of the assets, e.g. with a `CsvCodelist` subclass. 
+* we recognise that most standards can represents assets with very different semantics. For example, CSV is one such standard. For example, individual plugins may be able to discover, retrieve and publish CSV assets that represent code lists as well as CSV assets that represent terminologies. Thus `CsvAsset` is too broad a type for clients that wish to use those plugins only for codelists. For this reason, we make `CsvAsset` abstract, and subclass it as per the semantics of the assets, e.g. with a `CsvCodelist` subclass. 
 
 * an `Asset` implementation _must_ describe all the properties required to consume an asset which is made available in the corresponding standard. These are the properties that a) the standard does not predefine, i.e. may vary across assets, and b) are not described within the content of individual assets. For example, the `CsvAsset` class must describe encoding, delimiter character, quoting character, the existence of a header row, and the sequence of column names;
 

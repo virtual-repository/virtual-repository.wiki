@@ -6,7 +6,7 @@ The `virtual-repository` mediates exchange of data assets between clients and re
 
 Standards can be defined as exchange or storage formats (e.g. CSV), data languages (e.g. XML, RDF, JSON, specific XML languages, specific RDF languages, etc), language APIs (e.g. DOM for unconstrained XML), or abstract data models. The boundaries between categories are blurred, and we have nothing to gain from drawing them arbitrarily.
 
-We discuss here how to represent standards in `virtual-repository`, both in terms of APIs for metadata and content APIs. Make sure you have digested the [[domain concepts|Domain Model]] first.  
+We discuss here standards are represented in `virtual-repository`, both in terms of APIs for metadata and content APIs. In the process, we discuss the design rationale behind some of our [[domain objects|Domain Objects]]. So, make sure you have digested the [[domain concepts|Domain Concepts]] first. 
 
 # Representing Standards
 

@@ -16,7 +16,11 @@ Clearly the "hood" is empty without plugins, and the Virtual Repository virtuall
 
 This is all well and good, but it takes more than technical arguments to get the world outside your app to cooperate. Until a repository service provides a plugin for you, we will on its behalf. We want to get the ball rolling by supporting enough connectivity to demonstrate the value of the Virtual Repository. Where we do not reach, you can. What have you got to lose after all? You get a flexible, well-documented, and well-tested import/publish framework to guide your implementation. This means you fill small holes rather than architect from scratch, and that makes for far shorter dev cycles. Your app also avoids direct dependencies to repository services, including those legacy ones you'd really like to see phased out and yet have all the data you need just now . Mostly, what you produce is immediately reusable for your next app, or for your colleague's. As you implement functionality for you app, you are also building "capacity".
 
-Want to know more? Check out first the [[domain concepts|Domain Concepts]] behind the Virtual Repository. This is the world view that the Virtual Repository wants clients and plugins to share. Once you've done that, you may want to:
+Want to know more? 
+
+Check out first the [[domain concepts|Domain Concepts]] behind the Virtual Repository: assets, asset types, repository services, import, publish, ingest, disseminate, etc. This is the world view that the Virtual Repository wants clients and plugins to share. 
+
+Once you've done that, you may want to:
 
 * find out we mean by [[standards|Asset Standards]], and how we represent them to make clients and repository services talk to each other;
 * tbc...

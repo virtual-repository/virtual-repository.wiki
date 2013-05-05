@@ -10,7 +10,7 @@ We discuss here how we represent standards in `virtual-repository`, both in term
 
 If instead you want to know what standards we support, scroll down.
 
-# Representing Standards
+# Asset and Asset Types
 
 * we map standards onto implementations of the `Asset` interface. More precisely, any such implementation _describes_ assets available in a given standard. We deal with the actual content of assets separately (see below).
 
@@ -26,7 +26,7 @@ If instead you want to know what standards we support, scroll down.
 
 * some `AssetType` implementations are singleton classes, i.e. all `Asset`s available in the same standard share the same `AssetType` object. For example, the `CsvCodelist` class defines a constant for the type of its instances, `CsvCodelist.type`, and all `CsvCodelist`s share the value of that constant.
   
-# Modelling Standard Content
+# Asset Content APIs
 
 * the content of an asset which is made available in a given standard can be presented with a number of different APIs. Plugins that supports a given standard _must_ support at least one such API. 
 

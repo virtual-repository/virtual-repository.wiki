@@ -12,7 +12,7 @@ If instead you want to know what standards we support, scroll down.
 
 # Assets
 
-* we map standards onto implementations of the `Asset` interface. More precisely, any such class _describes_ assets available in a given standard. We deal with the actual content of assets separately (see below).
+* we map standards on implementations of the `Asset` interface. More precisely, any such class _describes_ assets available in a given standard. We deal with the actual content of assets separately (see below).
 
 * we define `Asset` classes for the standards we support. For example, we define a `CsvAsset` class to describe assets available in the CSV format. All plugins that support CSV must create or consume `CsvAsset` instances;
 

@@ -17,10 +17,10 @@ Key use cases.
 ```
 VirtualRepository repo = …
 
-AssetType<CsvCodelist> csvs = CsvCodelist.type;
-AssetType<SdmxCodelist> sdmxs = SdmxCodelist.type;
+AssetType csv = CsvCodelist.type;
+AssetType sdmx = SdmxCodelist.type;
 
-Iterable<? extends Asset> codelists = repo.discover(csvType,sdmxType);
+Iterable<? extends Asset> codelists = repo.discover(csv,sdmx);
 
 ```
 

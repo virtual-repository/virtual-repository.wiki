@@ -10,7 +10,7 @@ We discuss here how we represent standards in `virtual-repository`, both in term
 
 If instead you want to know what standards we support, scroll down.
 
-# Asset
+# Assets
 
 * we map standards onto implementations of the `Asset` interface. More precisely, any such class _describes_ assets available in a given standard. We deal with the actual content of assets separately (see below).
 

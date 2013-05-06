@@ -10,7 +10,7 @@ We discuss here how we represent standards in `virtual-repository`, both in term
 
 If instead you want to know what standards we support, scroll down.
 
-# Asset and Asset Types
+# Asset
 
 * we map standards onto implementations of the `Asset` interface. More precisely, any such class _describes_ assets available in a given standard. We deal with the actual content of assets separately (see below).
 
@@ -21,6 +21,8 @@ If instead you want to know what standards we support, scroll down.
 * `Asset` classes may also describe additional properties, preserving information that would be otherwise lost in the corresponding standard. For example, the `CsvAsset` class describes the name of columns as `QName`s, rather than plain strings, thus preserving namespace URIs when these are available. Similarly, `CsvAsset` describes the _type_ of each column, again as a `QName`. Consumers of `CsvAsset` instance may or may not make use of this additional information;
 
 * most standards can represents assets with very different semantics. For example, a plugin may discover, retrieve and publish, code lists as well as terminologies as CSV assets. A client that wishes to use the plugin only for codelists finds that the `CsvAsset` class is too broad to characterise what it wants. When it discovers CSV assets the client may get back data it does not expect and in fact is not interested in. For this reason, we make `CsvAsset` abstract, and subclass it along the semantics of assets, e.g. with a `CsvCodelist` subclass. Now the client can use the plugin and be precise in its requirements.
+
+# Asset Types
 
 * since 'Asset' classes map to standards, we can use reflection (or the `instanceof` operator) to recognise the standard in which `Asset`s are available. However, we prefer a more explicit approach and dedicate the `AssetType` interface to represent standards. All `Asset`s have an associated `AssetType` that indicates the standard in which the assets are available. `AssetType`s describe standards themselves (e.g. their name or a version), as much as `Asset`s describe assets available in those standards. 
 

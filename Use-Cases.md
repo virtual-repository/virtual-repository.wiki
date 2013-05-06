@@ -25,12 +25,6 @@ Iterable<? extends Asset> codelists = repo.discover(csv,sdmx);
 ```
 
 * client obtains builds a screen with the discovered codelists, and shows them to users:  
-
-```
-…build screen with assets…
-
-```
-
 * user chooses a given codelist 
 * client retrieves codelist metadata:
 

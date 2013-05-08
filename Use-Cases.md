@@ -237,10 +237,10 @@ else {
    asset = new CSVCodelist(….);
    stream =  publishToCsv(codelist);
 }
+```
 
 * finally you publish the asset with whatever stream you produced:
 
 ```
 repo.publish(asset, stream); 
-
 ```

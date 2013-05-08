@@ -75,7 +75,7 @@ Asset asset = repo.lookup(chosenId);
 
 ## Multiple Standards
 
-* you know want to support CSV in addition to SDMX and have prepared another transformation from an `InputStream's over CSV representations of codelists to your app's model `MyCodelist.
+* you now want to support CSV in addition to SDMX and have prepared another transformation from an `InputStream's over CSV representations of codelists to your app's model `MyCodelist`.
 
 * you deploy and configure a new `virtual-repository` plugin for an additional repository service which can return codelists in CSV. Again, `InputStream` is one of the base APIs for CSV, i.e. all plugins that can return codelists in CSV will know how make their content available as an `InputStream`.
 
@@ -152,13 +152,14 @@ Like for import, let us assume you one standard to publish codelists, again SDMX
 ```
 AssetType sdmx = SdmxCodelist.type;
 
-Iterable<RepositoryService> sdmxSinks =  repo.sinks(sdmx);
+Collection<RepositoryService> sdmxSinks =  repo.sinks(sdmx);
 ```
 
-* you iterate over the sinks building a fancy screen for your users which, for each and every sink, shows name and properties:
+* you iterate over the sinks, building a fancy screen for your users which show name and properties of each and every sinks:
 
 ```
 … 
+…sinks.size()… 
 for (RepositoryService sink : sdmxSinks) {
     …sink().name()… 
     …for (Property p : singk.properties())
@@ -168,7 +169,6 @@ for (RepositoryService sink : sdmxSinks) {
 }
 … 
 ```
-
 
 * your user chooses a sink and a codelist;
 
@@ -184,7 +184,7 @@ InputStream sdmxStream =  publishToSdmx(codelist);
 
 ```
 String sinkId = …;
-RepositoryService asset = repo.services().lookup(sinkId);
+RepositoryService sink = repo.services().lookup(sinkId);
 ```
 
 * you use the sink to build an `SdmxCodelist` asset:
@@ -197,5 +197,50 @@ SdmxCodelist asset = new SdmxCodelist(sink);
 
 ```
 repo.publish(asset, sdmxStream); 
+
+```
+
+## Multiple Standards
+
+* you now want to publish in CSV in addition to SDMX, and have prepared another transformation from `MyCodelist` to an `InputStream's over a CSV representations of the codelists.
+
+* you deploy and configure new `virtual-repository` plugins for additional repository services which can return codelists in CSV. Again, `InputStream` is one of the base APIs for CSV, i.e. all plugins that can take CSV codelists will know how get their content from `InputStream`s.
+
+* you instantiate `VirtualRepository` as above, and when it comes to find relevant sinks your code changes as follows:
+
+```
+AssetType sdmx = SdmxCodelist.type;
+AssetType csv = CsvCodelist.type;
+
+Collection<RepositoryService> sinks = repo.sinks(sdmx,csv);
+```
+
+* you build the publish screen for your users exactly as above, no changes required. Similarly, you process your user choice as above:
+
+```
+String codelistId = …
+MyCodelist codelist = …codelistId… 
+String sinkId = …;
+RepositoryService sink = repo.services().lookup(sinkId);
+```
+
+* when it comes to transform the codelist however, should you transform to SDMX or CSV? If the sink supports both, it's your preference, choose the more expressive. But the sink may support only one format, you do not know what the user selected. So, you ask the sinks itself:
+
+```
+InputStream stream = null;
+Asset asset = null;
+if (sink.takes(sdmx)) {
+ asset = new SdmxCodelist(sink);
+ stream =  publishToSdmx(codelist); 
+}
+else {
+   asset = new CSVCodelist(….);
+   stream =  publishToCsv(codelist);
+}
+
+* finally you publish the asset with whatever stream you produced:
+
+```
+repo.publish(asset, stream); 
 
 ```

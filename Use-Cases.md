@@ -1,10 +1,10 @@
-Our main uses cases are those in which your users drive import and publication. For import, they tell you what assets they want to import in your application. For publication, they tell you what repository services they want you to send the assets available in your application.  So our main use cases are interactive.
+Our main uses cases are those in which your users drive import and publication. For import, they tell you what assets you should import in your application. For publication, they tell you what repository services you should send your application's assets to. In this sense our main use cases are _interactive_.
 
 # Interactive Import
 
 * your application deals with assets of a given semantics, say codelists;
 * you know how to import codelists in at least one standard, i.e. have defined transformations from the base APIs of the standards to your application's model of codelists; 
-* you have configured and deployed `virtual-repository` plugins for repositories services that can return and/or take codelists in at least one of the standards you support;
+* you have configured and deployed `virtual-repository` plugins for repositories services that can _return_ take codelists in at least one of the standards you support;
 * at run-time, you use `VirtualRepository` to discover codelists through the available repository services, and presents them to your users;
 * you use the `VirtualRepository` to fetch the content of codelists chosen by your users;
 * you then import the fetched content in your application, executing the required transformations;
@@ -27,9 +27,9 @@ VirtualRepository repo = new Repository();
 
 * if you are using dependency injection, you may or may not instantiate `VirtualRepository` explicitly, depending on the DI container of your choice (e.g. Spring, Guice, or CDI), or how you configure it. 
 
-* thus instantiated, the `VirtualRepository` scans the classpath and finds the two plugging that you've developed.
+* thus instantiated, the `VirtualRepository` scans the classpath and finds the two plugins that you've deployed.
 
-* elsewhere in your application, you get to the point where you're ready to present your users with codelists available for import. You have a hold on the `repo` instances created above (again through injection, homemade factories, parameter passing, etc.) and ask it to discover all the codelists that are available in SDMX:
+* elsewhere in your application, you get to the point where you're ready to present your users with codelists available for import. You have a hold on the `repo` instance created above (again through injection, homemade factories, parameter passing, etc.) and ask it to discover all the codelists that are available in SDMX:
 
 ```
 AssetType sdmxs = SdmxCodelist.type;
@@ -37,7 +37,7 @@ AssetType sdmxs = SdmxCodelist.type;
 int discovered = repo.discover(sdmxs);
 ```
 
-* `discover()` populates the `VirtualRepository` with SdmxCodelist objects, each of which describes a codelist;
+* `discover()` populates the `repo` with SdmxCodelist objects, each of which describes a codelist;
 
 * you iterate over the contents of `repo`, building a fancy screen for your users which, for each and every codelist, shows name, provenance, and other properties:
 
@@ -62,13 +62,13 @@ for (Asset codelist : repo) {
 
 ```
 String chosenId = …;
-Asset asset = repository.lookup(chosenId);
+Asset asset = repo.lookup(chosenId);
 ```
 
 * then you retrieve the content of the codelist and send it off to be transformed to `MyCodelist` and imported:
 
 ```
-   InputStream codelist = repository.retrieve(asset,InputStream.class);
+   InputStream codelist = repo.retrieve(asset,InputStream.class);
    importFromSdmx(codelist);     //your method
 } 
 ```
@@ -92,8 +92,8 @@ int discovered = repo.discover(sdmxs,csvs);
 
 ```
 String chosenId = …;
-Asset asset = repository.lookup(chosenId);
-InputStream codelist = repository.retrieve(asset,InputStream.class)
+Asset asset = repo.lookup(chosenId);
+InputStream codelist = repo.retrieve(asset,InputStream.class)
 ```
 * when it comes to transform the `InputStream`, however, you have to dispatch to different transformations, depending on the type of codelist chosen by the user: is the `InputStream` an SDMX-ML representation of a codelist or a CSV representation? 
 
@@ -115,83 +115,87 @@ else
 
 ```
 String chosenId = …;
-Asset asset = repository.lookup(chosenId);
+Asset asset = repo.lookup(chosenId);
 
 if (asset instanceof SdmxCodelist) {
-   InputStream codelist = repository.retrieve(asset,InputStream.class)
+   InputStream codelist = repo.retrieve(asset,InputStream.class)
    importFromSdmx(codelist);     //your method
 }
 else   
   if (asset instanceof CsvCodelist)
-     Table codelist = repository.retrieve(asset,Table.class)
+     Table codelist = repo.retrieve(asset,Table.class)
      importFromCsv((CsvCodelist) codelist,codelist);     //your method
 ```
 
 # Interactive Publish
 
-* client deals with assets of a given semantics, say codelists;
-* client knows how to transform code lists in one of N publication types, say CSV and SDMX;
-* client configures and deploys `virtual-repository` plugins for a couple of repositories that contains code lists, where the plugins can ingest the codelists in CSV and/or SDMX;
-* at run-time, client uses `VirtualRepository` to discover the repositories and shows them to user along with publishable codelists;
-* user picks a codelist and a repository;
-* client transforms the codelist in one of the publication types supported by the target repository
-* client uses `VirtualRepository` to publish the transformed codelist in target repository
 
-***
+* your application still deals with codelists;
+* you know how to publish codelists in at least one standard, i.e. have defined transformations from your application's model of code lists, `MyCodelist`, to the base APIs of the standards; 
+* you have configured and deployed `virtual-repository` plugins for repositories services that can _take_ codelists in at least one of the standards you support;
+* at run-time, you use `VirtualRepository` to present the available repository services to your users;
+* your uses chooses a codelist in your app and a target repository service;
+* you ask the chosen service to publish the chosen codelist, preliminarily performing the required transformation;
 
-* client retrieves all available `RepositoryService`s and shows them to user along with publishable assets
+## Just One Standard
 
-```
+Like for import, let us assume you one standard to publish codelists, again SDMX.
 
-VirtualRepository repository = …
+* again, you have prepared a transformation from your own model of codelist `MyCodelist` to an 'InputStream` over a SDMX-ML representation of code lists. Remember that`InputStream` is one of the base APIs for SDMX, i.e. all plugins that can return codelists in SDMX will know how to publish `InputStream`s over SDMX-ML.
 
-Repositories services = repository.services();
+* as above, you deploy and configure `virtual-repository` plugins for repository services that take SDMX codelists. 
 
-…build screen with services and assets…
+* as above, when your application starts, you find a suitable point to instantiate `VirtualRepository`, which scans the classpath and finds the two plugins that you've deployed.
 
-```
-
-* user chooses a repository service and a codelist to publish;
-* client lookups asset and service:
+* elsewhere in your application, you get to the point where you're ready to present your users with a screen of available repository services. You have a hold on the `repo` instance created above ask it return all available services which can take SDMX code lists, the SDMX codelist _sinks_:
 
 ```
+AssetType sdmx = SdmxCodelist.type;
 
-String id = …extract asset id from request...
-QName service = …extract service name from request…
-
-ClientAsset clientAsset = clientlookup(id);        // a client function, a client type
-RepositoryService service = repository.services().lookup(name);
-
+Iterable<RepositoryService> sdmxSinks =  repo.sinks(sdmx);
 ```
 
-* client builds `Asset` to publish:
+* you iterate over the sinks building a fancy screen for your users which, for each and every sink, shows name and properties:
 
 ```
-
-String id = …   //an identifier for the new asset
-QName name = …   //a name for the new asset
-CSV asset = new CSV(id,name,service); 
-
+… 
+for (RepositoryService sink : sdmxSinks) {
+    …sink().name()… 
+    …for (Property p : singk.properties())
+          …p.name()…
+          …p.value()…
+          …p.description…
+}
+… 
 ```
 
-* optionally, client configures publication properties on `Asset` to publish:
+
+* your user chooses a sink and a codelist;
+
+* you retrieve the codelist as a `MyCodelist` object, using whatever mechanisms are available in your app, and transform it to an `InputStream` over a SDMX-ML representation of the list;
 
 ```
-asset.properties().add(...) ;
-... 
-
+String codelistId = …
+MyCodelist codelist = …codelistId… 
+InputStream sdmxStream =  publishToSdmx(codelist);
 ```
 
-* client transforms data in given API:
+* you retrieve the chosen sink from `repo`, using its identifier:
 
 ```
-SomeAPI data = transform(clientAsset);    // a client function
-
+String sinkId = …;
+RepositoryService asset = repo.services().lookup(sinkId);
 ```
 
-* client publishes transformed data:
+* you use the sink to build an `SdmxCodelist` asset:
 
 ```
-repository.publish(asset, data); 
+SdmxCodelist asset = new SdmxCodelist(sink);
+```
+
+* finally you publish the asset with its content:
+
+```
+repo.publish(asset, sdmxStream); 
 
 ```

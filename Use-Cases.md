@@ -244,3 +244,22 @@ else {
 ```
 repo.publish(asset, stream); 
 ```
+
+## Multiple Standards, Multiple APIs
+
+* * the `virtual-repository` offers `Table` API for CSV assets and you want to use base your transformation on that, rather than using a 3rd party library to produce an 'InputStream`.
+
+* everything proceeds as above, except when you are at the point of transforming the codelist content:
+
+```
+if (sink.takes(sdmx)) {
+ SdmxCodelist list = new SdmxCodelist(sink);
+ InputStream sdmxStream =  publishToSdmx(codelist); 
+ repo.publish(asset,sdmxStream);
+}
+else {
+   CsvCodelist list = new CSVCodelist(….);
+   Table csvTable =  publishToCsv(codelist);
+   repo.publish(asset,csvTable);
+}
+```

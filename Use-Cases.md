@@ -17,19 +17,11 @@ Let us start assuming you support only one standard for codelists, say SDMX.
 
 * you deploy `virtual-repository` plugins for two repository services, both of which can return code lists in SDMX. One service targets a specific database in your institution via JDBC. The other can target any SdMX Registry via the SDMX protocols, based on configuration. 
 
-* you configure both plugins, the first with the address and credentials for the JDBC endpoint, the second with similar data for two SDMX Registries, one in your institution and the other in a remote e-Infrastructure. The documentation of each plugin has shown you how to provide configuration. The first plugin requires a properties files, the second an XML file that aligns with a simple schema. Both configuration files are to be placed on the classpath, and you do just that.
+* you configure both plugins, the first with the address and credentials for the JDBC endpoint, the second with similar data for two SDMX Registries, one in your institution and the other in a remote e-Infrastructure. The documentation of each plugin has shown you how to provide configuration. The first plugin requires a properties files, the second an XML file that conforms to a simple schema. Both configuration files are to be placed on the classpath, and you do just that.
 
-* when your application starts, you find a suitable point to instantiate `VirtualRepository`. There a number of ways to do this, the simplest of which is:
+* you have followed the [[instructions|Virtual Repository: How to Integrate in Your App]] to download, configure, and instantiate a `VirtualRepository` instance;
 
-```
-VirtualRepository repo = new Repository(); 
-```
-
-* if you are using dependency injection, you may or may not instantiate `VirtualRepository` explicitly, depending on the DI container of your choice (e.g. Spring, Guice, or CDI), or how you configure it. 
-
-* thus instantiated, the `VirtualRepository` scans the classpath and finds the two plugins that you've deployed.
-
-* elsewhere in your application, you get to the point where you're ready to present your users with codelists available for import. You have a hold on the `repo` instance created above (again through injection, homemade factories, parameter passing, etc.) and ask it to discover all the codelists that are available in SDMX:
+* somewhere in your application, you get to the point where you're ready to present your users with codelists available for import. You have a hold on the repository instance, and ask it to discover all the codelists that are available in SDMX:
 
 ```
 AssetType sdmxs = SdmxCodelist.type;
@@ -37,9 +29,9 @@ AssetType sdmxs = SdmxCodelist.type;
 int discovered = repo.discover(sdmxs);
 ```
 
-* `discover()` populates the `repo` with SdmxCodelist objects, each of which describes a codelist;
+* `discover()` populates the repository with SdmxCodelist objects, each of which describes a codelist;
 
-* you iterate over the contents of `repo`, building a fancy screen for your users which, for each and every codelist, shows name, provenance, and other properties:
+* you iterate over the contents of the repository, building a fancy screen for your users which, for each and every codelist, shows name, provenance, and other properties:
 
 ```
 … discovered … 
@@ -79,7 +71,7 @@ Asset asset = repo.lookup(chosenId);
 
 * you deploy and configure a new `virtual-repository` plugin for an additional repository service which can return codelists in CSV. Again, `InputStream` is one of the base APIs for CSV, i.e. all plugins that can return codelists in CSV will know how make their content available as an `InputStream`.
 
-* you instantiate `VirtualRepository` as above, and when it comes to discover codelists change your code as follows:
+* when it comes to discover codelists change your code as follows:
 
 ```
 AssetType sdmxs = SdmxCodelist.type;
@@ -145,9 +137,9 @@ Like for import, let us assume you one standard to publish codelists, again SDMX
 
 * as above, you deploy and configure `virtual-repository` plugins for repository services that take SDMX codelists. 
 
-* as above, when your application starts, you find a suitable point to instantiate `VirtualRepository`, which scans the classpath and finds the two plugins that you've deployed.
+* as above, you have followed the [[instructions|Virtual Repository: How to Integrate in Your App]] to download, configure, and instantiate a `VirtualRepository` instance;
 
-* elsewhere in your application, you get to the point where you're ready to present your users with a screen of available repository services. You have a hold on the `repo` instance created above ask it return all available services which can take SDMX code lists, the SDMX codelist _sinks_:
+* elsewhere in your application, you get to the point where you're ready to present your users with a screen of available repository services. You have a hold on the repository instance created above ask it return all available services which can take SDMX code lists, the SDMX codelist _sinks_:
 
 ```
 AssetType sdmx = SdmxCodelist.type;
@@ -180,7 +172,7 @@ MyCodelist codelist = …codelistId…
 InputStream sdmxStream =  publishToSdmx(codelist);
 ```
 
-* you retrieve the chosen sink from `repo`, using its identifier:
+* you retrieve the chosen sink from the repository, using its identifier:
 
 ```
 String sinkId = …;
@@ -206,7 +198,7 @@ repo.publish(asset, sdmxStream);
 
 * you deploy and configure new `virtual-repository` plugins for additional repository services which can return codelists in CSV. Again, `InputStream` is one of the base APIs for CSV, i.e. all plugins that can take CSV codelists will know how get their content from `InputStream`s.
 
-* you instantiate `VirtualRepository` as above, and when it comes to find relevant sinks your code changes as follows:
+* you [[integrate|Virtual Repository: How to Integrate in Your App]] as usual, and when it comes to find relevant sinks your code changes as follows:
 
 ```
 AssetType sdmx = SdmxCodelist.type;

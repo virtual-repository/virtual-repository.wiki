@@ -23,5 +23,5 @@ Check out first the [[domain concepts|Domain Concepts]] behind the Virtual Repos
 * what we mean by [[standards|Standard Assets]] and how we represent them in the Virtual Repository;
 * the [[domain objects|Domain Objects]] with which we model the [[domain concepts|Domain Concepts]];
 * some of the [[use cases|Use Cases]] for the Virtual Repository;
-* how you [[integrate|Create and Configure a VirtualRepository]] the Virtual Repository in your app;
+* how you [[integrate|Create and Configure a Virtual Repository]] the Virtual Repository in your app;
 * (tbc.)

@@ -1,6 +1,6 @@
 To integrate `virtual-repository` in your app, you first create a `VirtualRepository` object, typically when the application starts. One way to do this is to instantiate the default implementation of the `VirtualRepository` interface:
 
-```
+```java
 VirtualRepository repo = new Repository();
 ```
 
@@ -10,13 +10,13 @@ If you are using _dependency injection_ (DI) to simplify matters, you will ask y
 
 * if you use Spring with XML configuration, you define a bean for the repository in the configuration file, e.g.:
 
-```
+```xml
 <bean class="org.virtualrepository.impl.Repository" /> 
 ```
 
 * if you use Spring with programmatic configuration, you invoke the constructor above within some @Configuration class of yours, e.g.:
 
-```
+```java
 @Configuration
 public class MyConfig {
   … 
@@ -30,7 +30,7 @@ public class MyConfig {
 
 * if you use Guice, you define a bind directive in your binding modules, e.g.: 
 
-```
+```java
 public class MyModule extends AbstractModule {
   @Override 
   protected void configure() {
@@ -43,7 +43,7 @@ public class MyModule extends AbstractModule {
 
 And if you are using CDI you define a factory method in any CDI-enabled class of your choice and annotate with  @Produces, e.g.:
 
-```
+```java
 @Produces @Singleton
 public VirtualRepository repo() {
    return new Repository();
@@ -52,7 +52,7 @@ public VirtualRepository repo() {
 
 In all cases above, you then inject the `VirtualRepository` object in all classes that need it, e.g using standard annotations and constructor injection:
 
-```
+```java
 @Inject
 MyClass(VirtualRepository repo) {...}
 ```
@@ -63,7 +63,7 @@ Plugins may have their own configuration, i.e. will let you have a say on how th
 
 Some plugins may also support _runtime configuration_. The typical example is a plugin that can contribute multiple `RepositoryService`s to the repository. The plugin can then give you the possibility to add new ones at runtime, as their configuration becomes known to you. For example, you may ask your users to configure a new repository service of a given type, and at point add a corresponding `RepositoryService` to the repository, e.g.:
 
-```
+```java
 RepositoryService yetAnother = …;
 repo.services().add(yetAnother);
 ```

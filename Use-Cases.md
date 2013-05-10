@@ -23,7 +23,7 @@ Let us start assuming you support only one standard for codelists, say SDMX.
 
 * somewhere in your application, you get to the point where you're ready to present your users with codelists available for import. You have a hold on the repository instance, and ask it to discover all the codelists that are available in SDMX:
 
-```
+```java
 AssetType sdmxs = SdmxCodelist.type;
 
 int discovered = repo.discover(sdmxs);
@@ -33,7 +33,7 @@ int discovered = repo.discover(sdmxs);
 
 * you iterate over the contents of the repository, building a fancy screen for your users which, for each and every codelist, shows name, provenance, and other properties:
 
-```
+```java
 … discovered … 
 for (Asset codelist : repo) {
   …
@@ -52,14 +52,14 @@ for (Asset codelist : repo) {
 
 * your user chooses a codelist and you retrieve its description from its identifier:
 
-```
+```java
 String chosenId = …;
 Asset asset = repo.lookup(chosenId);
 ```
 
 * then you retrieve the content of the codelist and send it off to be transformed to `MyCodelist` and imported:
 
-```
+```java
    InputStream codelist = repo.retrieve(asset,InputStream.class);
    importFromSdmx(codelist);     //your method
 } 
@@ -73,7 +73,7 @@ Asset asset = repo.lookup(chosenId);
 
 * when it comes to discover codelists change your code as follows:
 
-```
+```java
 AssetType sdmxs = SdmxCodelist.type;
 AssetType csvs = CsvCodelist.type;
 
@@ -82,14 +82,14 @@ int discovered = repo.discover(sdmxs,csvs);
 
 * you build the import screen for your users exactly as above, no changes required. Similarly, you process your user choice as above:
 
-```
+```java
 String chosenId = …;
 Asset asset = repo.lookup(chosenId);
 InputStream codelist = repo.retrieve(asset,InputStream.class)
 ```
 * when it comes to transform the `InputStream`, however, you have to dispatch to different transformations, depending on the type of codelist chosen by the user: is the `InputStream` an SDMX-ML representation of a codelist or a CSV representation? 
 
-```
+```java
 if (asset instanceof SdmxCodelist)
    importFromSdmx(codelist);     //your method
 else   
@@ -105,7 +105,7 @@ else
 
 * everything proceeds as above, except when you are at the point of retrieving codelist content:
 
-```
+```java
 String chosenId = …;
 Asset asset = repo.lookup(chosenId);
 
@@ -141,7 +141,7 @@ Like for import, let us assume you one standard to publish codelists, again SDMX
 
 * elsewhere in your application, you get to the point where you're ready to present your users with a screen of available repository services. You have a hold on the repository instance created above ask it return all available services which can take SDMX code lists, the SDMX codelist _sinks_:
 
-```
+```java
 AssetType sdmx = SdmxCodelist.type;
 
 Collection<RepositoryService> sdmxSinks =  repo.sinks(sdmx);
@@ -149,7 +149,7 @@ Collection<RepositoryService> sdmxSinks =  repo.sinks(sdmx);
 
 * you iterate over the sinks, building a fancy screen for your users which show name and properties of each and every sinks:
 
-```
+```java
 … 
 …sinks.size()… 
 for (RepositoryService sink : sdmxSinks) {
@@ -166,7 +166,7 @@ for (RepositoryService sink : sdmxSinks) {
 
 * you retrieve the codelist as a `MyCodelist` object, using whatever mechanisms are available in your app, and transform it to an `InputStream` over a SDMX-ML representation of the list;
 
-```
+```java
 String codelistId = …
 MyCodelist codelist = …codelistId… 
 InputStream sdmxStream =  publishToSdmx(codelist);
@@ -174,20 +174,20 @@ InputStream sdmxStream =  publishToSdmx(codelist);
 
 * you retrieve the chosen sink from the repository, using its identifier:
 
-```
+```java
 String sinkId = …;
 RepositoryService sink = repo.services().lookup(sinkId);
 ```
 
 * you use the sink to build an `SdmxCodelist` asset:
 
-```
+```java
 SdmxCodelist asset = new SdmxCodelist(sink);
 ```
 
 * finally you publish the asset with its content:
 
-```
+```java
 repo.publish(asset, sdmxStream); 
 
 ```
@@ -200,7 +200,7 @@ repo.publish(asset, sdmxStream);
 
 * you [[integrate|Virtual Repository: How to Integrate in Your App]] as usual, and when it comes to find relevant sinks your code changes as follows:
 
-```
+```java
 AssetType sdmx = SdmxCodelist.type;
 AssetType csv = CsvCodelist.type;
 
@@ -209,7 +209,7 @@ Collection<RepositoryService> sinks = repo.sinks(sdmx,csv);
 
 * you build the publish screen for your users exactly as above, no changes required. Similarly, you process your user choice as above:
 
-```
+```java
 String codelistId = …
 MyCodelist codelist = …codelistId… 
 String sinkId = …;
@@ -218,7 +218,7 @@ RepositoryService sink = repo.services().lookup(sinkId);
 
 * when it comes to transform the codelist however, should you transform to SDMX or CSV? If the sink supports both, it's your preference, choose the more expressive. But the sink may support only one format, you do not know what the user selected. So, you ask the sinks itself:
 
-```
+```java
 InputStream stream = null;
 Asset asset = null;
 if (sink.takes(sdmx)) {
@@ -233,7 +233,7 @@ else {
 
 * finally you publish the asset with whatever stream you produced:
 
-```
+```java
 repo.publish(asset, stream); 
 ```
 
@@ -243,7 +243,7 @@ repo.publish(asset, stream);
 
 * everything proceeds as above, except when you are at the point of transforming the codelist content:
 
-```
+```java
 if (sink.takes(sdmx)) {
  SdmxCodelist list = new SdmxCodelist(sink);
  InputStream sdmxStream =  publishToSdmx(codelist); 

@@ -119,7 +119,7 @@ else
      importFromCsv((CsvCodelist) codelist,codelist);     //your method
 ```
 
-# Interactive Publish
+# Interactive Publication
 
 
 * your application still deals with codelists;
@@ -221,7 +221,7 @@ RepositoryService sink = repo.services().lookup(sinkId);
 ```java
 InputStream stream = null;
 Asset asset = null;
-if (sink.takes(sdmx)) {
+if (sink.publishes(sdmx)) {
  asset = new SdmxCodelist(sink);
  stream =  publishToSdmx(codelist); 
 }
@@ -244,7 +244,7 @@ repo.publish(asset, stream);
 * everything proceeds as above, except when you are at the point of transforming the codelist content:
 
 ```java
-if (sink.takes(sdmx)) {
+if (sink.publishes(sdmx)) {
  SdmxCodelist list = new SdmxCodelist(sink);
  InputStream sdmxStream =  publishToSdmx(codelist); 
  repo.publish(asset,sdmxStream);

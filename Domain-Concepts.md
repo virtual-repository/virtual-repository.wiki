@@ -6,7 +6,7 @@ As far as the `virtual-repository` is concerned, the world is made of:
 
  > some terminology: assets that move from clients to repositories are **published** by clients and **ingested** by repositories. Publication reflects the POV clients, ingestion the POV of repositories. Assets that move from repositories to clients are **disseminated** by repositories and **imported* by clients. Import reflects the POV of clients, dissemination the POV of repositories.
 
-* an **asset type** is an exchange format for assets. If it is widely used and supported in a given domain then it is a **standard** within that domain, de jure or de facto.
+* **asset types** are exchange formats for assets. When they are widely used and supported in a given domain, types are **standards** within that domain, de jure or de facto.
 
  > more terminology: an **import type** (**publication type**) is an asset type used by clients to import (publish) an asset. A client may support many. An **ingestion type** (**dissemination type**) is an asset type used by repositories to ingest (disseminate) an asset. A repository may support many.
 
@@ -14,6 +14,6 @@ As far as the `virtual-repository` is concerned, the world is made of:
 
 * in any given exchange between a client and a repository, the import type and the dissemination type may differ. 
 
-* an **asset API** is a language type for the content of an asset. The content of an asset of a given type can be processed by clients or repositories with one or more APIs.
+* **asset APIs** are Java APIS for the content of assets.  Assets of a given type are associated with one or more APIs.
 
 Check out the [[domain objects|Domain Objects]] that model these concepts in code.

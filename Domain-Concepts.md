@@ -1,10 +1,12 @@
 As far as the `virtual-repository` is concerned, the world contains the following things:
 
-* **repositories** are services that _ingest_ and/or _disseminate_ data assets. Typically, repositories are network services, i.e. expose remote APIs for ingestion and/or dissemination.
+* **repositories** are services that _ingest_ and/or _disseminate_ data assets, typically over the network via public or private APIs.
+
+ > a corporate database, a public data gateway, an Sdmx Registry, and an FTP server are representative examples of different classes of repositories. The database may be private and use JDBC as its API. The gateway may be public and expose a custom Rest API. The Registry uses a standard API in statistical domains. The server's API is a global standard.
 
 * **assets** are datasets held in repositories. Anything worth exchanging can be an asset. Assets have _metadata_ that describes them, and actual _content_.
 
-* **asset types** are exchange formats for assets.
+* **asset types** are the _forms_ with which assets are exchanged, where a form is any combination of format, schema, and semantics that allows consumers to process the content.
 
 * **asset APIs** are Java APIS for the content of assets.  Assets of a given type are associated with one or more APIs.
 

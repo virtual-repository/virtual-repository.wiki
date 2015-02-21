@@ -1,6 +1,6 @@
 As far as the `virtual-repository` is concerned, the world contains the following things:
 
-* **repositories** are services that _ingest_ and/or _disseminate_ data assets, typically over the network via public or private APIs.
+* **repositories** are services that _ingest_ and/or _disseminate_ data assets via dedicated APIs, typically over private or public networks.
 
  > a corporate database, a public data gateway, an Sdmx Registry, and an FTP server are representative examples of different classes of repositories. The database may be private and use JDBC as its API. The gateway may be public and expose a custom Rest API. The Registry uses a standard API in statistical domains. The server's API is a global standard.
 
@@ -10,7 +10,7 @@ As far as the `virtual-repository` is concerned, the world contains the followin
 
 * **asset types** are the _forms_ with which assets are exchanged, where a form is any combination of format, schema, and semantics that allows consumers to process the content.
 
-> XML, JSON, and CSV are asset types because you can process their content under a very general semantics; XML and JSON are self-describing in this respect, while CSV requires associated metadata (delimiter, encoding, quoting, header, etc.). Codelists in SDMX-ML identify also an asset type, now with more specific semantics. So do codelists in CSV, even though the metadata already required for CSV assets now must be extended to mark the column that contains code. Codelists, on the other hand, do _not_  identify an asset type as we don't know how to process them, the type is too abstract for our purposes.
+ > XML, JSON, and CSV are types with very general semantics (some would say none). XML and JSON are self-describing, CSV requires companion metadata (delimiter, encoding, quoting, header, etc.). We can also speak of the type of codelists in SDMX-ML, introducing a little more semantics. We can say the same for codelists in CSV, provided the metadata required for CSV assets marks also the column that contains codes. We _cannot_ speak of the asset type of codelists, however, because we don't know how to exchange or process them; the type is too abstract for our purposes.
 
 * **asset APIs** are Java APIS for the content of assets.  Assets of a given type are associated with one or more APIs.
 

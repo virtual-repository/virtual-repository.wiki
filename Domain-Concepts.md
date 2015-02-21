@@ -6,7 +6,7 @@ As far as the `virtual-repository` is concerned, the world contains the followin
 
 * **assets** are datasets held in repositories. Anything worth exchanging is an asset. Assets have _metadata_ that describes them, and actual _content_ of course.
 
- > a codelist, a vocabulary, a set of geographical features, a document, a time series are all examples of assets. A single code, term, feature, observation, or string address are _not_. Assets are for _ coarse-grain_ exchange, and the ` virtual-repository` is not a fine-grain query access mechanism.
+ > a codelist, a vocabulary, a set of geographical features, a a time series, and a document are all examples of assets. A single code, term, feature, observation, or string are _not_. Assets are for _coarse-grain_ exchange, and the `virtual-repository` is not for fine-grain querying.
 
 * **asset types** are the _forms_ with which assets are exchanged, where a form is any combination of format, schema, and semantics that allows consumers to process the content.
 

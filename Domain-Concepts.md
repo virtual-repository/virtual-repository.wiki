@@ -10,6 +10,8 @@ As far as the `virtual-repository` is concerned, the world contains the followin
 
 * **asset types** are the _forms_ with which assets are exchanged, where a form is any combination of format, schema, and semantics that allows consumers to process the content.
 
+> XML, JSON, and CSV are asset types because you can process their content under a very general semantics; XML and JSON are self-describing in this respect, while CSV requires associated metadata (delimiter, encoding, quoting, header, etc.). Codelists in SDMX-ML identify also an asset type, now with more specific semantics. So do codelists in CSV, even though the metadata already required for CSV assets now must be extended to mark the column that contains code. Codelists, on the other hand, do _not_  identify an asset type as we don't know how to process them, the type is too abstract for our purposes.
+
 * **asset APIs** are Java APIS for the content of assets.  Assets of a given type are associated with one or more APIs.
 
  > asset types, asset APIs, and repository APIs, can be widely supported, globally or within certain domains. We say that they are _standard_ (de jure or de facto). The first key idea of the `virtual-repository` is that clients and repository that exchange assets of standard types do not need to know each other.

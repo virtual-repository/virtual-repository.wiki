@@ -13,21 +13,25 @@ As far as the `virtual-repository` is concerned, the world contains the followin
  > XML, JSON, and CSV are types with very general semantics (some would say none). XML and JSON are self-describing, CSV requires companion metadata. SDMX codelists have an asset type with more specific semantics, so do CSV codelists (provided CSV metadata marks also the code column). Codelists do _not_ have an asset type, however, because knowing that a dataset is a codelist does not give any clue about how to process it.
 
 
- > assets can have multiple types: a CSV codelist is a CSV asset, and a SDMX codelist is an XML asset.
+ * assets can have multiple types: a CSV codelist is a CSV asset, and a SDMX codelist is an XML asset.
 
- > repositories can support many asset types, so can their clients.
+ * repositories can support many asset types, so can their clients.
 
 * **asset APIs** are Java APIs for the content of assets. 
 
  > `InputStream`, `InputSource', `JsonTree`, `CodelistBean`, and `Table` are all examples of asset APIs. `InputStream` is an API for any asset, `InputSource` for any XML asset, `JsonTree` for any JSON asset, `CodelistBean` for any SDMX codelist, Table for any CSV asset. `InputStream` and `InputSource` are generic APIs of the Java platform. `JsonTree` is generic from a well-known third-party library. `CodelistBean` is codelist-specific from a lesser-known library. `Table` is generic from the `virtual-repository` itself.
 
- > *assets can have multiple asset APIS: an SDMX codelist can be processed as `SdmxCodelist`, an `InputSource`, an `InputStream`, etc.
+ * assets can have multiple asset APIS: an SDMX codelist can be processed as `SdmxCodelist`, an `InputSource`, an `InputStream`, etc.
 
 Note that:
 
-* asset types, asset APIs, and repository APIs, can be widely supported, globally or within certain domains. We say that they are _standard_ (de jure or de facto). The first key idea of the `virtual-repository` is that clients and repository that exchange assets of standard types under standard asset APIs do not need to know each other; the `virtual-repository` can broker the exchange for the convenience of both parties. 
+* asset types, asset APIs, and repository APIs, can be widely supported, globally or within certain domains. We say that they are _standard_ (de jure or de facto). 
 
-* ingestion and dissemination reflect the POV repositories. Clients however _publish_ and _import_ assets. A key idea of the `virtual-repository ` is that the types with which assets are published (imported) by clients do _not_ have to be the same types with which the _same_ assets are ingested (disseminated) by repositories. Intermediaries between clients and repositories can convert between types.
+ > the first key idea of the `virtual-repository` is that clients and repository that exchange assets of standard types under standard asset APIs do not need to know each other; the `virtual-repository` can broker the exchange for the convenience of both parties. 
+
+* ingestion and dissemination is what repositories do. Clients on the other hand _publish_ and _import_ assets. This terminology captures two different POVs.
+
+ > the second key idea of the `virtual-repository ` is that the types with which assets are published (imported) by clients do _not_ have to be the same types with which the _same_ assets are ingested (disseminated) by repositories. Intermediaries between clients and repositories can convert between types.
 
 
-Check out the [[domain objects|Domain Objects]] that model these concepts in code.
+That's it. Check out the [[domain objects|Domain Objects]] that model these concepts in code.

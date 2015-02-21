@@ -19,7 +19,7 @@ As far as the `virtual-repository` is concerned, the world contains the followin
 
 * **asset APIs** are Java APIs for the content of assets. 
 
- > `InputStream`, `InputSource', `JsonTree`, `CodelistBean`, and `Table` are all examples of asset APIs. `InputStream` is an API for any asset, `InputSource` for any XML asset, `JsonTree` for any JSON asset, `CodelistBean` for any SDMX codelist, Table for any CSV asset. `InputStream` and `InputSource` are generic APIs of the Java platform. `JsonTree` is generic from a well-known third-party library. `CodelistBean` is codelist-specific from a lesser-known library. `Table` is generic from the `virtual-repository` itself.
+ > `InputStream`, `InputSource`, `JsonTree`, `CodelistBean`, and `Table` are all examples of asset APIs. `InputStream` is an API for any asset, `InputSource` for any XML asset, `JsonTree` for any JSON asset, `CodelistBean` for any SDMX codelist, Table for any CSV asset. `InputStream` and `InputSource` are generic APIs of the Java platform. `JsonTree` is generic from a well-known third-party library. `CodelistBean` is codelist-specific from a lesser-known library. `Table` is generic from the `virtual-repository` itself.
 
  * assets can have multiple asset APIS: an SDMX codelist can be processed as `SdmxCodelist`, an `InputSource`, an `InputStream`, etc.
 

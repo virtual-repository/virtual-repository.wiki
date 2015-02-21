@@ -1,19 +1,16 @@
-As far as the `virtual-repository` is concerned, the world is made of:
+As far as the `virtual-repository` is concerned, the world contains the following things:
 
-* **repositories** are services that can ingest and/or disseminate assets of one or more types. Typically, repositories are network services, i.e. expose remote APIs for ingestion and/or dissemination; and sometimes, these APIs are standards, globally or within certain domains.
+* **repositories** are services that _ingest_ and/or _disseminate_ data assets. Typically, repositories are network services, i.e. expose remote APIs for ingestion and/or dissemination.
 
 * **assets** are datasets held in repositories. Anything worth exchanging can be an asset. Assets have _metadata_ that describes them, and actual _content_.
 
- > some terminology: assets that move from clients to repositories are **published** by clients and **ingested** by repositories. Publication reflects the POV clients, ingestion the POV of repositories. Assets that move from repositories to clients are **disseminated** by repositories and **imported* by clients. Import reflects the POV of clients, dissemination the POV of repositories.
-
-* **asset types** are exchange formats for assets. When they are widely used and supported in a given domain, types are **standards** within that domain, de jure or de facto.
-
- > more terminology: an **import type** (**publication type**) is an asset type used by clients to import (publish) an asset. A client may support many. An **ingestion type** (**dissemination type**) is an asset type used by repositories to ingest (disseminate) an asset. A repository may support many.
-
-* in any given exchange between a client and a repository, the publication type and the ingestion type may differ. 
-
-* in any given exchange between a client and a repository, the import type and the dissemination type may differ. 
+* **asset types** are exchange formats for assets.
 
 * **asset APIs** are Java APIS for the content of assets.  Assets of a given type are associated with one or more APIs.
+
+ > asset types, asset APIs, and repository APIs, can be widely supported, globally or within certain domains. We say that they are _standard_ (de jure or de facto). The first key idea of the `virtual-repository` is that clients and repository that exchange assets of standard types do not need to know each other.
+
+ > ingestion and dissemination reflect the POV repositories. Clients however _publish_ and _import_ assets. A key idea of the `virtual-repository ` is that the types with which assets are published (imported) by clients do _not_ have to be the same types with which the _same_ assets are ingested (disseminated) by repositories. Intermediaries between clients and repositories can convert between types.
+
 
 Check out the [[domain objects|Domain Objects]] that model these concepts in code.

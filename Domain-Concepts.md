@@ -4,7 +4,7 @@ As far as the `virtual-repository` is concerned, the world contains the followin
 
  > a corporate database, an institutional data gateway, an Sdmx Registry, and an FTP server are representative examples of different classes of repositories. The database may be private and use JDBC as its API. The gateway may be public and expose a custom Rest API. The Registry's API is a standard in statistical domains. The server's API is a global standard.
 
-* **assets** are datasets held in repositories. Anything worth exchanging is an asset. Assets have _metadata_ that describes them, and actual _content_ of course.
+* **assets** are datasets held in repositories. Anything worth exchanging with a dedicated transaction is an asset. Assets have _metadata_ that describes them, and actual _content_ of course.
 
  > a codelist, a vocabulary, a set of geographical features, a a time series, and a document are all examples of assets. A single code, term, feature, observation, or string are _not_. Assets are for _coarse-grain_ exchange, and the `virtual-repository` is not for fine-grain querying.
 

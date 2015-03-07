@@ -4,9 +4,9 @@ If the domain concepts are clear, let's see how they are captured in the API of 
 
 Here the story splits in three parts, as the `virtual-repository` has different types of clients, each of which brings its own angle over concepts:
 
-- **applications** use the `virtual-repository` to discover, retrieve, or publish assets from and to a set of underlying repositories. Applications are the primary clients, of course, and typically act on behalf of end-users.
+- **applications** use the `virtual-repository` to discover, import, or publish assets from and to a set of underlying repositories, typically on behalf of end-users.
 
- > a codelist management application uses the `virtual-repository` to discover external codelists from a number of remote repositories. It then presents them to users through some kind of interactive interface, and uses the `virtual-repository` again to retrieve the content of codelists which users have selected for import. Finally, the application uses the `virtual-repository` to publish given codelists in given repositories, again on user's request.
+ > a codelist management application uses the `virtual-repository` to present its users with codelists available in a number of remote repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. Finally, the application uses the `virtual-repository` again to publish selected codelists in selected repositories, again on users' request.
 
 - **plugins** augment the `virtual-repository` with support for specific repositories. Through plugins, the requests of repository clients can be met against those repositories.
 

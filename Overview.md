@@ -1,5 +1,3 @@
-# The Virtual Repository
-
 There is a lot of data out there that may be fed to your app, and not all of it can reach it from that File Upload button you show to your users. There are also lots of places out there which your app may feed back, now that you've changed, transformed, or enriched whatever data you could lay your hands on. 
 
 Pity then adding good _import_ and _publish_ features to your app should take so much effort. 

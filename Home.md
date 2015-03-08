@@ -20,10 +20,7 @@ Check out first the [[domain concepts|Domain Concepts]] behind the `virtual-repo
 
 Next, find out how to use the `virtual-repository`:
 
-* first, know thyself: what [[type of client|Applications, Plugins, and Extensions]] are you? Are you writing an application over the `virtual-repository`? Or are you writing a plugin for some repository? Do you want you extend the `virtual-repository` with more asset types or content APIs?
-
-* what we mean by [[standards|Standard Assets]] and how we represent them in the Virtual Repository;
-* the [[domain objects|Domain Objects]] with which we model the [[domain concepts|Domain Concepts]];
-* some of the [[use cases|Use Cases]] for the Virtual Repository;
-* how you [[integrate|Virtual Repository: How to Integrate in Your App]] the Virtual Repository in your app;
-* (tbc.)
+* first, know thyself: what [[type of client|Applications, Plugins, and Extensions]] are you? 
+  * are you writing an [application](Application API) over the `virtual-repository`? 
+  * or are you writing a [plugin](Plugin API) for some repository? 
+  * do you want you [extend](Extension API) the `virtual-repository` with more asset types or content APIs?

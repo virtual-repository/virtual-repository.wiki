@@ -10,6 +10,8 @@ Here are the clients:
 
  > `ref-man` is a hypothetical codelist management application that uses the `virtual-repository` to present users with the codelists available in a number of relevant repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. And it also uses the `virtual-repository` to publish selected codelists in selected repositories, again when users say so.
 
+
+
 - **plugins** augment the `virtual-repository` with support for specific repositories. They essentially mediate between the requests of applications and those of specific repositories.
 
  > `virtual-acme` is a hypothetical plugin for a local database of master data. It makes the codelists available in it to applications like `ref-man` above. `virtual-sdmx` is another plugin that does the same for any SDMX Registry it is configured to access. `ref-man` can work with CSV codelists and SDMX codelists, so it gets deployed with `virtual-acme` and `virtual-sdmx` to "reach" both the database and the registries.

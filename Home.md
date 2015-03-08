@@ -18,9 +18,12 @@ This is all well and good, but it takes more than technical arguments to get the
 
 Want to know more? 
 
-Check out first the [[domain concepts|Domain Concepts]] behind the `virtual-repository`: assets, asset types, repositories, import, publish, ingest, disseminate, content APIs, etc. This is the world view that the `virtual-repository` wants clients and plugins to share. Once you've done that, you may want to read more about:
+Check out first the [[domain concepts|Domain Concepts]] behind the `virtual-repository`: assets, asset types, repositories, import, publish, ingest, disseminate, content APIs, etc. This is the world view that the `virtual-repository` wants clients and plugins to share. 
 
-* the clients we work with: [[applications, plugins, and extensions|Applications, Plugins, and Extensions]] ;
+Once you've done that, you can find out how to use the `virtual-repository`, i.e. get to know its API:
+
+* first, you may want to figure out what [[type of client|Applications, Plugins, and Extensions]] you are: are you writing an application over the `virtual-repository`? Or are you writing a plugin? Do you want you extend it?
+
 * what we mean by [[standards|Standard Assets]] and how we represent them in the Virtual Repository;
 * the [[domain objects|Domain Objects]] with which we model the [[domain concepts|Domain Concepts]];
 * some of the [[use cases|Use Cases]] for the Virtual Repository;

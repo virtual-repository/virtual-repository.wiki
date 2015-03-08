@@ -1,4 +1,4 @@
-If the [domain concepts](Domain_Concepts) are clear, a good way to get into the API of the `virtual-repository` is to understand *who it is for*.
+If the [domain concepts](Domain-Concepts) are clear, a good way to get into the API of the `virtual-repository` is to understand *who it is for*.
 
 As it turns out, the `virtual-repository` has three types of _clients_. Each type brings its own angle over things and interacts with the API in different ways and for different purposes. As a result, some API elements are shared by all clients, others are just for some clients.
 

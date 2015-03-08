@@ -24,6 +24,4 @@ Applications have source dependencies on the `virtual-repository` and its extens
 
   > `list-man` can be deployed with any plugin that supports CSV or SDMX codelists, in addition to or in replacement of `virtual-acme` and `virtual-registry`.
 
-While some parts of its API are shared by *all* clients, others are just for *some* clients. 
-
-If you [write applications](Application API), there is only a subset of the API you need to look into. If you [write extensions]((Extension API)) or [plugins](Plugin API), the relevant subsets are others.
+Some parts of the `virtual-repository` API are just for *some* clients. If you [write applications](Application API), there is only a subset of the API you need to look into. If you [write extensions]((Extension API)) or [plugins](Plugin API), the relevant subsets are others.

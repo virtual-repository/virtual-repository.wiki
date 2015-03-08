@@ -99,13 +99,13 @@ Each plugin response with one ore more `Assets`, here describing codelists of ei
 
 ```java
 for (Asset a : repo) {...}
-``
+```
 
 or as a stream:
 
 ```java
 ...repo.stream()...
-``
+```
 
 `Asset`s have identifiers, descriptive names, and arbitrary key-valued properties. `list-man` extracts this information and builds a UI with it that users can browse to select codelists for import.
 

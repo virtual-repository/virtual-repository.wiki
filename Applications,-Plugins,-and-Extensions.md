@@ -20,12 +20,10 @@ Applications are primary clients for the `virtual-repository`. Plugins and exten
 
  > Modularity reduces the footprint of application deployments. It avoids crowded and clash-prone runtimes. 
 
-Note also that applications have no source dependencies on plugins, they are just co-deployed. 
+Applications have source dependencies on the `virtual-repository` and its extensions. However, they have none on plugins, they just "drop" them in their runtime. 
 
-  > `list-man` can be deployed with any plugin that supports CSV or SDMX codelists, in addition to or in replacement of `virtual-acme` and `virtual-registry`. Plugins are "dropped" in application runtimes.
+  > `list-man` can be deployed with any plugin that supports CSV or SDMX codelists, in addition to or in replacement of `virtual-acme` and `virtual-registry`.
 
-  > In Maven terms, plugins are application dependencies with `runtime` scope.
-
-The `virtual-repository` is ultimately the "place" where all the clients meet. While some parts of its API are shared by *all* clients, others are just for *some* clients. 
+While some parts of its API are shared by *all* clients, others are just for *some* clients. 
 
 If you [write applications](Application API), there is only a subset of the API you need to look into. If you [write extensions]((Extension API)) or [plugins](Plugin API), the relevant subsets are others.

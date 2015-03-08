@@ -1,4 +1,4 @@
-A good way to get into the API of the `virtual-repository` is to understand *who it's meant for*. 
+A good way to get into the API of the `virtual-repository` is to understand first who it's meant for. 
 
 > make sure you're already familiar with the [domain concepts](Domain Concepts).
 
@@ -8,15 +8,15 @@ Here are the clients:
 
 - **applications** use the `virtual-repository` to discover, import, or publish assets from and to a set of underlying repositories, typically on behalf of users.
 
- > a codelist management application, say`ref-man`, uses the `virtual-repository` to present its users with the codelists available in a number of remote repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. It also uses the `virtual-repository` to publish selected codelists in selected repositories, again when users say so.
+ > ref-man`is a codelist management application that uses the `virtual-repository` to present users with the codelists available in a number of relevant repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. And it also uses the `virtual-repository` to publish selected codelists in selected repositories, again when users say so.
 
-- **plugins** augment the `virtual-repository` with support for specific repositories. They mediate between the requests of applications and those repositories.
+- **plugins** augment the `virtual-repository` with support for specific repositories. They essentially mediate between the requests of applications and those of specific repositories.
 
- > a plugin accesses a local master database, and makes the codelists available in it to applications like `ref-man` above. Another plugin does the same for one or more remote SDMX Registries. `ref-man` works with both CSV and SDMX, so its authors deploy both plugins to "reach" database and registries.
+ > `virtual-acme` is a plugin for a local database of master data. It makes the codelists available in it to applications like `ref-man` above. `virtual-sdmx` is another plugin does the same for any SDMX Registry that it's configured to access. `ref-man` can work with codelists in CSV and SDMX, so it gets deployed with `virtual-acme` and `virtual-sdmx` to "reach" both the database and the registries.
 
-- **extensions** augment the `virtual-repository` with support for specific asset types. They bring along the API elements (interfaces, classes, constants, etc) that applications and plugins need in order to exchange assets of those types.
+- **extensions** augment the `virtual-repository` with support for specific asset types. They bring along the interfaces, classes, constants, etc. that applications and plugins need in order to exchange assets of those types.
 
- > an extension, defines the type of CSV assets, including codelists, and the content APIs through which they can be made available to applications and plugging. Another extension does the same for SDMX assets. `reman` and the two plugins above use both extensions.
+ > `tabular-ext` is an extension that adds support for CSV assets, including codelists. `sdmx-ext` is another extension does the same for SDMX assets. `virtual-acme` uses `tabular-ext`, `virtual-sdmx` sdmx-ext`, and `ref-man` uses both.
 
 Note what follows:
 

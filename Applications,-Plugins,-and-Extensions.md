@@ -8,7 +8,7 @@ Here are the clients:
 
 - **applications** use the `virtual-repository` to discover, import, or publish assets from and to a set of underlying repositories, typically on behalf of users.
 
- > ref-man`is a codelist management application that uses the `virtual-repository` to present users with the codelists available in a number of relevant repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. And it also uses the `virtual-repository` to publish selected codelists in selected repositories, again when users say so.
+ > `ref-man` is a codelist management application that uses the `virtual-repository` to present users with the codelists available in a number of relevant repositories. It then uses the `virtual-repository` to retrieve the content of codelists which users wish to import. And it also uses the `virtual-repository` to publish selected codelists in selected repositories, again when users say so.
 
 - **plugins** augment the `virtual-repository` with support for specific repositories. They essentially mediate between the requests of applications and those of specific repositories.
 

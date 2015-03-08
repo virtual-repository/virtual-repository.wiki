@@ -1,4 +1,4 @@
-A good way to get into the API of the `virtual-repository` is to understand first who it's meant for. 
+A good way to get into the API of the `virtual-repository` is to understand first whom it is meant for. 
 
 > make sure you're already familiar with the [domain concepts](Domain Concepts).
 

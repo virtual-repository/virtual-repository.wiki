@@ -76,9 +76,9 @@ VirtualRepository repo = repository();
 
 At this point, the `VirtualRepository` instance scans the classpath for the available plugins and finds, among others, `virtual-acme` and `virtual-registry`. It validates them, initialises them and makes them ready for later use. 
 
-Plugin contribute with one or more `Repository`s. `virtual-acme` contributes a single repository, `virtual-registry` contributes as many repositories as it has been configured to at deployment time.
+Plugin contribute with one or more `Repository`s. `virtual-acme` contributes a single repository, `virtual-registry` contributes as many repositories as specified in its configuration.
 
- > `virtual-registry` is fictional and its configuration is irrelevant here. Typically, plugins look for files in documented locations. 
+ > `virtual-registry` is fictional and its configuration is irrelevant here. Typically, plugins look for files in well-documented locations when they're first initialised by the `virtual-repository`. 
 
 #Discovery
 

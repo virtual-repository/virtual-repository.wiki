@@ -1,6 +1,6 @@
 The `virtual-repository` comes in one Jar. 
 
-As `Listman`, our [hypothetical application](Application API), uses Maven to manage its dependencies we find this one in its `pom.xml`:
+As `Listman` - our [hypothetical application](Application API) - uses Maven to manage its dependencies, we find this one in its `pom.xml`:
 
 ```xml
 <dependency>
@@ -54,8 +54,6 @@ Let's assume again that the database and the SDMX Registries can be connected to
 
 Note these are `runtime` dependencies for `Listman`. Plugins need to be available on the classpath but `Listman` will not see their APIs. They will be [picked and used](Initialisation) by the `virtual-repository`. 
 
-> **Q: Are all plugins always ready for use?**.
+> **Q: Are all plugins immediately ready for use?**.
 
-> No, most plugins need to be configured first and those that don't need to, can. `virtual-acme` and `virtual-registry` are so invented that speaking of their configuration is just a step too much. Most real plugins, however, document clearly where their configuration can be and what it can contain. For example, `virtual-registry` would likely require the addresses of all the SDMX Registries it needs to connect to. The `virtual-repository` encourages plugins to share a common approach to configuration (e.g. same default file locations, same location customisation mechanisms, and same configuration formats). 
-
-And *now* we're done.
+> No, most plugins _must_ be configured first. And those that don't need to, can. `virtual-acme` and `virtual-registry` are so invented that speaking of their configuration is just a step too much. Most real plugins, however, document clearly where their configuration can be and what it can contain. For example, `virtual-registry` would likely require the addresses of all the SDMX Registries it needs to connect to. The `virtual-repository` encourages plugins to share a common approach to configuration (e.g. same default file locations, same location customisation mechanisms, and same configuration formats). 

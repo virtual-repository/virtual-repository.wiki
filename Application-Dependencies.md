@@ -28,7 +28,7 @@ In `virtual-repository` jargon, CSV codelists and SDMX codelists are two assets 
 </dependency>
 ```
 
- > there are many repositories that contain codelists of interest to `Listman` users, including  a relational database and three or four SDMX Registries. The relational database can disseminate its codelists, i.e. serves as an import source for `list-man`. The SDMX Registries can also ingest codelists, i.e. serve as sources and/or sinks for `Listman`.
+ > there are many repositories that contain codelists of interest to `Listman` users, including  a relational database and three or four SDMX Registries. The relational database can disseminate its codelists, i.e. serves as an import source for `Listman`. The SDMX Registries can also ingest codelists, i.e. serve as sources and/or sinks for `Listman`.
 
 The database and the SDMX Registries can be connected to the `virtual-repository` via two existing plugins, `virtual-acme` and `virtual-registry`. The first takes codelists in CSV format, the seconds takes and returns them in SDMX format. 
 

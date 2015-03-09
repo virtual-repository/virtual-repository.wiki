@@ -18,9 +18,8 @@ Want to know more? Dive in our Wiki.
 
 Check out first the [[domain concepts|Domain Concepts]] behind the `virtual-repository`: assets, asset types, repositories, import, publish, ingest, disseminate, content APIs, etc. This is the world view of the `virtual-repository`. 
 
-Next, find out how to use the `virtual-repository`:
+Next, find out how to use the `virtual-repository`. What [[type of client|Applications, Plugins, and Extensions]] are you? 
 
-* first, know thyself: what [[type of client|Applications, Plugins, and Extensions]] are you? 
-  * are you writing an [application](Application API) over the `virtual-repository`? 
-  * or are you writing a [plugin](Plugin API) for some repository? 
+  * are you [writing an application](Application API) over the `virtual-repository`? 
+  * or are you [writing a plugin](Plugin API) for some repository? 
   * do you want you [extend](Extension API) the `virtual-repository` with more asset types or content APIs?

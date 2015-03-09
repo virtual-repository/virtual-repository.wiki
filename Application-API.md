@@ -5,9 +5,9 @@ Applications are the primary [clients](Applications, Plugins, and Extensions) of
 
 Essentially, `Listman` implements codelist discovery, import, and publication on top of the `virtual-repository`.  Let's see how `Listman`:
 
-* sets up its [dependencies](Setting up Dependencies).
+* sets up its [dependencies](Application Dependencies).
 * [initialises](Initialisation) the `virtual-repository`;
-* [discovers](Discovering Assets) assets of interests;
-* [retrieves](Retrieving Content) their content;
-* [publishes](Publishing Content) their content.
+* [discovers](Asset Discovery) assets of interests;
+* [retrieves](Asset Retrieval) their content;
+* [publishes](Asset Publication) their content.
 

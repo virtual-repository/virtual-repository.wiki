@@ -14,7 +14,7 @@ This brings in most of the API `Listman` needs, though not all of it. What's mis
 
  > `Listman` has its own internal data model for codelists but knows how to convert between it and external formats. In particular, `Listman` can convert to and from codelists in CSV and SDMX-ML format (an XML-based standard).
 
-In `virtual-repository` jargon, CSV codelists and SDMX codelists are two [asset types](Domain Concepts). Let's assume there exist two hypothetical extensions of the `virtual-repository` that support these types, say `virtual-tabular` and `virtual-sdmx`. In we look further in `Listman`s `pom.xml`, we find:
+In `virtual-repository` jargon, CSV codelists and SDMX codelists are two [asset types](Domain Concepts). Let's assume there exist two hypothetical extensions of the `virtual-repository` that support these types, say `virtual-tabular` and `virtual-sdmx`. If we look further in `Listman`s `pom.xml`, we find:
 
 ```xml
 <dependency>
@@ -52,7 +52,7 @@ Let's assume again that the database and the SDMX Registries can be connected to
 </dependency>
 ```
 
-Note these are `runtime` dependencies for `Listman`. Plugins need to be available on the classpath but `Listman` will not see their APIs. They will be [picked and used](Initialisation) by the `virtual-repository`. 
+Note that plugins are `runtime` dependencies for `Listman`: they need to be available on the classpath but `Listman` will not directly use their APIs. They will be [picked and used](Initialisation) by the `virtual-repository`. 
 
 > **Q: Are all plugins immediately ready for use?**.
 

@@ -1,4 +1,6 @@
-The `virtual-repository` comes in a single Jar. Since `Listman` uses Maven to manage its dependencies we find this one in its `pom.xml`:
+The `virtual-repository` comes in one Jar. 
+
+As `Listman`, our [hypothetical application](Application API), uses Maven to manage its dependencies we find this one in its `pom.xml`:
 
 ```xml
 <dependency>
@@ -8,11 +10,11 @@ The `virtual-repository` comes in a single Jar. Since `Listman` uses Maven to ma
 </dependency>
 ```
 
-This brings in most of the API `Listman` needs, but not all of it. What's missing are the [extensions](Applications, Plugins, and Extensions) for the kind of assets that `Listman` works with: codelists.
+This brings in most of the API `Listman` needs, though not all of it. What's missing are the [extensions](Applications, Plugins, and Extensions) for the kind of assets that `Listman` works with: codelists.
 
  > `Listman` has its own internal data model for codelists but knows how to convert between it and external formats. In particular, `Listman` can convert to and from codelists in CSV and SDMX-ML format (an XML-based standard).
 
-In `virtual-repository` jargon, CSV codelists and SDMX codelists are two [asset types](Domain Concepts). Let's assume there exist two hypothetical extensions of the `virtual-repository` that support these types, say `virtual-tabular` and `virtual-sdmx`. In we look further in `Listman`s `pom.xml`, we do find them:
+In `virtual-repository` jargon, CSV codelists and SDMX codelists are two [asset types](Domain Concepts). Let's assume there exist two hypothetical extensions of the `virtual-repository` that support these types, say `virtual-tabular` and `virtual-sdmx`. In we look further in `Listman`s `pom.xml`, we find:
 
 ```xml
 <dependency>
@@ -49,5 +51,11 @@ Let's assume again that the database and the SDMX Registries can be connected to
  <scope>runtime</scope>
 </dependency>
 ```
+
+Note these are `runtime` dependencies for `Listman`. Plugins need to be available on the classpath but `Listman` will not see their APIs. They will be [picked and used](Initialisation) by the `virtual-repository`. 
+
+> **Q: Are all plugins always ready for use?**.
+
+> No, most plugins need to be configured first and those that don't need to, can. `virtual-acme` and `virtual-registry` are so invented that speaking of their configuration is just a step too much. Most real plugins, however, document clearly where their configuration can be and what it can contain. For example, `virtual-registry` would likely require the addresses of all the SDMX Registries it needs to connect to. The `virtual-repository` encourages plugins to share a common approach to configuration (e.g. same default file locations, same location customisation mechanisms, and same configuration formats). 
 
 And *now* we're done.

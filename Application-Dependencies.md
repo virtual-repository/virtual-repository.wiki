@@ -10,9 +10,9 @@ The `virtual-repository` comes in a single Jar. Since `Listman` uses Maven to ma
 </dependency>
 ```
 
- > `Listman` has its own internal data model for codelists but knows how to convert between it and external formats. In particular, `list-man` can convert to and from codelists in CSV and SDMX-ML format (an XML-based standard).
+ > `Listman` has its own internal data model for codelists but knows how to convert between it and external formats. In particular, `Listman` can convert to and from codelists in CSV and SDMX-ML format (an XML-based standard).
 
-In `virtual-repository` jargon, CSV codelists and SDMX codelists are two assets types. There are two extensions of the `virtual-repository` that support these types, `virtual-tabular` and `virtual-sdmx`. We then find additional source dependencies for `list-man`:
+In `virtual-repository` jargon, CSV codelists and SDMX codelists are two assets types. There are two extensions of the `virtual-repository` that support these types, `virtual-tabular` and `virtual-sdmx`. We then find additional source dependencies for `Listman`:
 
 ```xml
 <dependency>
@@ -28,11 +28,11 @@ In `virtual-repository` jargon, CSV codelists and SDMX codelists are two assets 
 </dependency>
 ```
 
- > there are many repositories that contain codelists of interest to `list-man` users, including  a relational database and three or four SDMX Registries. The relational database can disseminate its codelists, i.e. serves as an import source for `list-man`. The SDMX Registries can also ingest codelists, i.e. serve as sources and/or sinks for `list-man`.
+ > there are many repositories that contain codelists of interest to `Listman` users, including  a relational database and three or four SDMX Registries. The relational database can disseminate its codelists, i.e. serves as an import source for `list-man`. The SDMX Registries can also ingest codelists, i.e. serve as sources and/or sinks for `Listman`.
 
 The database and the SDMX Registries can be connected to the `virtual-repository` via two existing plugins, `virtual-acme` and `virtual-registry`. The first takes codelists in CSV format, the seconds takes and returns them in SDMX format. 
 
-We found plugins as *runtime* dependencies for `list-man`:
+We found plugins as *runtime* dependencies for `Listman`:
 
 ```xml
 <dependency>

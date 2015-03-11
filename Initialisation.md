@@ -1,20 +1,20 @@
-After setting up its [dependencies](Application Dependencies), `Listman`, is ready to work with the `virtual-repository`. 
+After setting up its [dependencies](Application Dependencies), [Listman](Application API) is ready to work with the `virtual-repository`. 
 
 Somewhere in its sources, `Listman` creates a `VirtualRepository` instance:
 
 ```java
-static import ....VR.*;
+import static ....VR.*;
 ...
 VirtualRepository repo = repository();
 ```
 
- > **note:** `VirtualRepository` is an interface and you can mock it at will to drive its tests.
+ > **Note:** `VirtualRepository` is an interface and you can mock it at will to drive its tests.
 
 At this point, the `virtual-repository` scans the classpath for [plugins](Applications, Plugins, and Extensions). Based on `Listman`'s dependencies, it finds `virtual-acme` and `virtual-registry`. It validates them, initialises them and makes them ready for later use. 
 
 This is also the time when plugins connect one or more repositories to the `virtual-repository`. `virtual-acme` contributes a single repository, `virtual-registry` contributes as many repositories as it finds specified in its configuration.
 
-> **Q: Can I inspect the repositories  that have been connected?**
+> **Q: Can I inspect the repositories that have been connected?**
 
 >**A:** you can, and you will have to when it comes to [publishing assets](Asset Publication) . Just do:
 
@@ -26,6 +26,8 @@ This is also the time when plugins connect one or more repositories to the `virt
 
 > `Listman` shows this info in a number of places, e.g. to illustrate the provenance of  assets available for import and to compile a list of repositories that the users can indicate as [publication targets](Asset Publication).
 
+>-----------
+
 > **Q: Can I add or remove repositories at runtime?**
 
 > **A:**  yes, `Repositories`  is mutable, you can add  or remove one or more`Repository` instances from and to it at any time.  When would you want to do that? For example:
@@ -35,6 +37,8 @@ This is also the time when plugins connect one or more repositories to the `virt
 >* `Listman` also takes hints from their users and exclude, permanently or temporarily, some SDMX Registries.  
 
 > These are of course advanced application scenarios., though not that far-fetched. 
+
+>-------------
 
 > **Q: Can I add plugins at runtime?**
 
@@ -50,4 +54,4 @@ repo.repositories().load();
 
 Then `Listman`propagates the `VirtualRepository` instance throughout its sources, as a singleton, so that it's available wherever it's needed.
 
- > let's pretend `Listman` uses Context and Dependency Injection (CDI) for this. Your app may do the same, or use some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 
+ > Let's pretend `Listman` uses Context and Dependency Injection (CDI) for this. Your app may do the same, or use some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 

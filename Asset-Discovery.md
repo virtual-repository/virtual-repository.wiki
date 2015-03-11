@@ -1,25 +1,25 @@
 Now that [`Listman`](Application API) has [initialised](Initialisation) the `virtual-repository` it can concentrate on _asset discovery_. 
 
-> This is not a one-shot process, applications can discover and re-discover assets at any time. `Listman` performs it at startup, right after the initialisation of the `virtual-repository`, so assets are ready for import when users show up. It does it again if and when users want to "refresh" the list of importable assets.
+> This is not necessarily a one-shot process, applications can discover and re-discover assets at any time. `Listman` performs it at startup, so that assets are ready for import when users show up. It does it again whenever users want to "refresh" the list of importable assets.
 
-`Listman` wants all the codelists it can handle, i.e. CSV codelists and SDMX codelists. So it waits until it has them:
+`Listman` wants to know about all the codelists it can handle: CSV codelists and SDMX codelists. So it asks to discover assets of two typesm and wait until it has them:
 
 ```java
-static import ....Tabular.*
-static import ....Sdmx.*
-
+import static  ....Tabular.*
+import static ....Sdmx.*
+...
 repo.discover(csv-codelist,sdmx-codelist).blocking();
 ```
 
-Here `csv-codelist` and `sdmx-codelist` are static constants for the two asset types `Listman` cares about. 
+Here `csv-codelist` and `sdmx-codelist` are static constants for the two types. They tell the `virtual-repository` to target only repositories that can disseminate them. The `virtual-repository` finds the plugins that provided those repositories, and tells them (all at the same time) to go there and fetch the assets. 
 
-> These constants are defined in `virtual-tabular` and `virtual-sdmx`, the [extensions](Applications, Plugins, and Extensions) that we assumed to support the two asset types.
+The process returns with the number of newly discovered assets, in case it's worth showing to user or acting upon in some other way: 
 
-There's really not much to say about asset types: they have a name and little else. Their role is important, though. They tell the `virtual-repository` to target only the repositories that can disseminate assets of those type. The `virtual-repository` finds which plugins handle those repositories, and tells them (all at the same time) to go there and fetch the assets. Finally, it collects what they return with.
+```java
+int newAssets = repo.discover(csv-codelist,sdmx-codelist).blocking();
+```
 
-Discovery returns with the number of newly discovered assets. This is information worth showing users (e.g. at refresh time) or acting upon in some other way. 
-
-Where are the actual assets? _In_ the `VirtualRepository` instance.`Listman` can pull them out with a loop:
+The assets themselves remain in the `VirtualRepository` instance.`Listman` can pull them out with a loop:
 
 ```java
 for (Asset a : repo) {...}
@@ -31,14 +31,41 @@ or as a stream:
 ...repo.stream()...
 ```
 
-`Asset`s have identifiers, descriptive names, and arbitrary key-valued properties. `Listman` extracts this information and builds a UI with it that users can browse to select codelists for import.
+Each `Asset` has an identifier and a name, as well as zero or more key-valued properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import.
 
-
-> **Q:** The code above implies `blocking()`, do I really have to?
+> **Q: Do I  really need to wait for discovery to complete?**
 
 > **A:** No, if you ask differently:
 
 > ```java
 Future<Integer> future = repo.discover().(csv-codelist,sdmx-codelist).notBlocking();
 ```
-> You can now keep going about your business and block for the output only when you are ready ()
+> you can now keep going about your business and wait for the output later, when you are ready for it.
+
+<-----------------
+
+> **Q: Is there a timeout I can control?**
+
+> **A:** There is a default timeout but you can override it:
+
+> ```java
+import static java.time.Duration.*;
+...
+repo.discover().(csv-codelist,sdmx-codelist).timeout(ofSeconds(10).blocking();
+```
+> the timeout is a maximum idle time, i.e. longest time in which no new assets are discovered. If that expires, discovery returns with whatever assets have come back so far. 
+
+> ---------------
+> **Q: Can I restrict further the target repositories?**
+
+> **A:** Yes:
+
+> ```java
+Repository repo1, repo2, ... ;
+...
+repo.discover().(csv-codelist,sdmx-codelist).over(repo1,repo2,..).blocking();
+```
+--------------
+> **Q: What happens if one or more repositories fail?**
+
+> **A:** The error is logged, but the process continues. Failing repositories do not contribute assets.

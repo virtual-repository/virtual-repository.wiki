@@ -29,6 +29,7 @@ or as a stream:
 
 ```java
 ...repo.stream()...
+...repo.parallelStream()...
 ```
 
 Each `Asset` has an identifier and a name, as well as zero or more key-valued properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import.

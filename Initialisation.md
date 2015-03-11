@@ -12,9 +12,9 @@ VirtualRepository repo = repository();
 
 At this point, the `virtual-repository` scans the classpath for [plugins](Applications, Plugins, and Extensions). Based on `Listman`'s dependencies, it finds `virtual-acme` and `virtual-registry`. It validates them, initialises them and makes them ready for later use. 
 
-This is also the time when plugins connect one or more repositories to the `virtual-repository`. `virtual-acme` contributes a single repository, `virtual-registry` contributes as many repositories as it finds specified in its configuration.
+This is also the time when plugins provide one or more repositories to the `virtual-repository`. `virtual-acme` plugs in a single repository, `virtual-registry` plugs in as many repositories as it finds specified in its configuration.
 
-> **Q: Can I inspect the repositories that have been connected?**
+> **Q: Can I inspect the repositories that have been plugged in?**
 
 >**A:** you can, and you will have to when it comes to [publishing assets](Asset Publication) . Just do:
 

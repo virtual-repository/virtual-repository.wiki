@@ -1,23 +1,21 @@
-Our fictional application, `Listman`, has properly properly [initialised](Initialisation) the `virtual-repository` and can now concentrate on _asset discovery_. 
+[`Listman`](Application API) has properly properly [initialised](Initialisation) the `virtual-repository` and can now concentrate on _asset discovery_. 
 
-> discovery can be repeated many times. `Listman` performs it at startup, right after the initialisation of the `virtual-repository`. It performs it again if and when users want to "refresh" the list of available assets.
+> This is not a one-shot process, applications can discover and re-discover assets at any time. `Listman` performs it at startup, right after the initialisation of the `virtual-repository`, so assets are ready for import when users show up. It does it again if and when users want to "refresh" the list of importable assets.
 
-Discovery in this case is all about codelists, those available in the repositories that `virtual-acme` and `virtual-registry` have "plugged in" the `virtual-repository`. And it's easily done:
+`Listman` wants all the codelists it can handle, i.e. CSV codelists and SDMX codelists. So it waits until it has them:
 
-> ```java
- static import ....Tabular.*
- static import ....Sdmx.*
+```java
+static import ....Tabular.*
+static import ....Sdmx.*
 
-int newones = repo.discover().(csv-codelist,sdmx-codelist).blocking();
+repo.discover(csv-codelist,sdmx-codelist).blocking();
 ```
 
-`csv-codelist` and `sdmx-codelist` are static constants for the two asset types `Listman` cares about. 
+Here `csv-codelist` and `sdmx-codelist` are static constants for the two asset types `Listman` cares about. 
 
-> The constants are defined in `virtual-tabular` and `virtual-sdmx`, respectively.  These are the `virtual-repository` [extensions](Applications, Plugins, and Extensions) that allow `Listman`, `virtual-acme`, and `virtual-registry` to speak consistently about codelists.
+> These constants are defined in `virtual-tabular` and `virtual-sdmx`, the [extensions](Applications, Plugins, and Extensions) that we assumed to support the two asset types.
 
-Asset types are modelled as `AssetType` instances. There's really not much to say about theme: they have names and little more. Their role is important, though, because they tell the `virtual-repository` to target only the repositories that can disseminate assets of those type. 
-
-> for `Listman`, these include the repositories contributed by  the`virtual-acme` and `virtual-registry` plugins .  The `virtual-repository` delegates discovery to these plugins (in parallel), and simply collects the assets that they find in the target repositories.
+There's really not much to say about asset types: they have a name and little else. Their role is important, though. They tell the `virtual-repository` to target only the repositories that can disseminate assets of those type. The `virtual-repository` finds which plugins handle those repositories, and tells them (all at the same time) to go there and fetch the assets. Finally, it collects what they return with.
 
 Discovery returns with the number of newly discovered assets. This is information worth showing users (e.g. at refresh time) or acting upon in some other way. 
 
@@ -44,4 +42,3 @@ or as a stream:
 Future<Integer> future = repo.discover().(csv-codelist,sdmx-codelist).notBlocking();
 ```
 > You can now keep going about your business and block for the output only when you are ready ()
-

@@ -42,7 +42,7 @@ Future<Integer> future = repo.discover().(csv-codelist,sdmx-codelist).notBlockin
 ```
 > you can now keep going about your business and wait for the output later, when you are ready for it.
 
-<-----------------
+>-----------------
 
 > **Q: Is there a timeout I can control?**
 

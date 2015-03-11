@@ -50,4 +50,4 @@ repo.repositories().load();
 
 Then `Listman`propagates the `VirtualRepository` instance throughout its sources, as a singleton, so that it's available wherever it's needed.
 
- > 'Listman` may use Context and Dependency Injection (CDI) for this, or some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 
+ > Let's pretend `Listman` uses Context and Dependency Injection (CDI) for this. Your app may do the same, or use some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 

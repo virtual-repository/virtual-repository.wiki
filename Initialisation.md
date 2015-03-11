@@ -28,7 +28,7 @@ This is also the time when plugins connect one or more repositories to the `virt
 
 > **Q: Can I add or remove repositories at runtime?**
 
-> **A:**  yes,   `Repositories`  is mutable, you can add  or remove one or more`Repository` instances from and to it at any time.  When would you want to do that? For example:
+> **A:**  yes, `Repositories`  is mutable, you can add  or remove one or more`Repository` instances from and to it at any time.  When would you want to do that? For example:
 
 > * `Listman` takes the address of additional SDMX Registries from their users and then ask the `virtual-registry` plugin to create such instance. 
 
@@ -50,4 +50,4 @@ repo.repositories().load();
 
 Then `Listman`propagates the `VirtualRepository` instance throughout its sources, as a singleton, so that it's available wherever it's needed.
 
- > Let's pretend `Listman` uses Context and Dependency Injection (CDI) for this. Your app may do the same, or use some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 
+ > let's pretend `Listman` uses Context and Dependency Injection (CDI) for this. Your app may do the same, or use some other DI approach (e.g. Spring, Guice, Dagger, etc). Alternatively, it may rely on a factory class or some static factory methods. This is pure application business, you know better. 

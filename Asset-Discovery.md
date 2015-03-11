@@ -1,4 +1,6 @@
-Then `Listman` discovers the available codelists:
+Our fictional application, `Listman`, has properly properly [initialised](Initialisation) the `virtual-repository` and can now concentrate on asset discovery. 
+
+For `Listman`, discovery is about codelists, all those available in the repositories that plugins like - `virtual-acme` and `virtual-sdmx` -  have connected to the `virtual-repository`. This is easily done:
 
 ```java
 static import ....Tabular.*
@@ -7,7 +9,7 @@ static import ....Sdmx.*
 repo.discover().(csv-codelist,sdmx-codelist).now();
 ```
 
-`csv-codelist` and `sdmx-codelist` are static constants for two `AssetType`s defined in, respectively, `virtual-tabular` and `virtual-sdmx`. 
+`csv-codelist` and `sdmx-codelist` are static constants for two `AssetType`s defined in, respectively, `virtual-acme` and `virtual-sdmx`. 
 
 `AssetType`s drive lookup processes inside the `virtual-repository`. Here, they identify the `virtual-acme` and `virtual-registry` plugins as discovery targets. The plugins carry out the actual requests, each against the repositories they handle, and the `virtual-repository` is simply responsible for coordinating their actions.
 

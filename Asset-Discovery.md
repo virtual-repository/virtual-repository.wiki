@@ -1,4 +1,4 @@
-[`Listman`](Application API) has properly properly [initialised](Initialisation) the `virtual-repository` and can now concentrate on _asset discovery_. 
+Now that [`Listman`](Application API) has [initialised](Initialisation) the `virtual-repository` it can concentrate on _asset discovery_. 
 
 > This is not a one-shot process, applications can discover and re-discover assets at any time. `Listman` performs it at startup, right after the initialisation of the `virtual-repository`, so assets are ready for import when users show up. It does it again if and when users want to "refresh" the list of importable assets.
 

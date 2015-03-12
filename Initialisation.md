@@ -8,7 +8,7 @@ import static ....VR.*;
 VirtualRepository repo = repository();
 ```
 
- > **Note:** `VirtualRepository` is an interface and you can mock it at will to drive its tests.
+ > `VirtualRepository` is an interface, you can mock it at will to drive its tests.
 
 At this point, the `virtual-repository` scans the classpath for [plugins](Applications, Plugins, and Extensions). Based on `Listman`'s dependencies, it finds `virtual-acme` and `virtual-registry`. It validates them, initialises them and makes them ready for later use. 
 

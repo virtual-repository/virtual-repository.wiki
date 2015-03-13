@@ -1,13 +1,21 @@
-When a user selects a codelist, `Listman` can lookup the corresponding asset:
+As it [discovers](Asset Discovery) relevant codelists, our [`Listman`](Application API) prepares a UI whereby users can browse assets and select them for import. 
+
+At that point, `Listman` can lookup the corresponding codelist with the `virtual-repository`:
 
 ```java
-String id = ...
+String id = ...retrieve identifier from user selection...
 ...
 Asset selected = repo.lookup(id);
 ```
 
-and ask for its content to be retrieved.
+and ask for its content to be retrieved in some [content API](Domain Concept). Which API should that be? Ideally, whatever API `Listman` wants to work with, provided that it "makes sense" for codelists and that it is supported by the `virtual-repository`.
 
-*tbc...*
+Here's a key concept now. Out of the box, the `virtual-repository` does not support any content API. Content APIs are _defined_ by extensions, and must be supported by the plugin that discovered the asset in some repository and that will be asked to retrieve its content from that same repository. 
+
+In our case, let us imagine that our [`virtual-tabular`](Initialisation) extension defines a `Table` API for codelists, and that both our [`virtual-acme`](Initialisation) and [`virtual-registry`](Initialisation) plugins support it. Then content retrieval is as simple as follows:
+
+```java
+Table table = repo.retrieve(selected,Table.class);
+```
 
 ---------------

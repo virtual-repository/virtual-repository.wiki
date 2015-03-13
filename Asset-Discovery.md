@@ -76,15 +76,15 @@ repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
 > This is a good starting point to enter into a full-blown "reactive" programming paradigm, e.g. by bridging to [Rxjava](https://github.com/ReactiveX/RxJava):
 
 >```java
->Observable<Asset> rxobservable = Observable.create(
->
->          rxobserver->{
->                repo.discover().(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {
-                             
->                    public void onCompleted() { rxobserver.onCompleted();}
->                    public void onNext(Asset asset) {rxobserver.onNext(asset);}
->	             });
->          });
+Observable<Asset> rxobservable = Observable.create(
+      rxobserver->{
+          repo.discover().(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {   
+            
+>              public void onCompleted() { rxobserver.onCompleted();}
+             public void onNext(Asset a) {rxobserver.onNext(a);}
+          });
+       }
+);
 ```
 
 >-----------------

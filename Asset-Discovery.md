@@ -34,7 +34,16 @@ or as a stream:
 ...repo.parallelStream()...
 ```
 
-`Asset` instances have names and zero or more key-valued properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import.
+`Asset` instances have names and zero or uniquely named properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import, e.g.:
+
+```java
+repo.discover(csv-codelist,sdmx-codelist).blocking();
+
+for (Asset a : repo) {
+ ...a.name()...
+  a.properties().forEach({...});
+{
+```
 
 > **Q: What happens if one or more repositories fail?**
 
@@ -61,8 +70,20 @@ DiscoveryObserver observer = new DiscoverObserver(){...};
 repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
 ```
 
-> This is a good starting point to enter into a "reactive" programming paradigm, for example with [Rxjava](https://github.com/ReactiveX/RxJava).
+> This is a good starting point to enter into a full-blown "reactive" programming paradigm, e.g. by bridging to [Rxjava](https://github.com/ReactiveX/RxJava):
 
+>```java
+>Observable<Asset> rxobservable = Observable.create(
+>
+>          rxobserver->{
+>  
+>                repo.discover().(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {
+                             
+>                    public void onCompleted() { rxobserver.onCompleted();}
+>                    public onNext(Collection<Asset> assets) {assets.forEach(rxobserver::onNext);}
+>	             });
+>          });
+```
 
 >-----------------
 

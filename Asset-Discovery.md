@@ -34,14 +34,17 @@ or as a stream:
 ...repo.parallelStream()...
 ```
 
-`Asset` instances have names and zero or uniquely named properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import, e.g.:
+`Asset` instances have identifiers, names and zero or uniquely named properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import, e.g.:
 
 ```java
 repo.discover(csv-codelist,sdmx-codelist).blocking();
 
 for (Asset a : repo) {
+
+ ...a.id()...
  ...a.name()...
  a.properties().forEach({...});
+
 }
 ```
 

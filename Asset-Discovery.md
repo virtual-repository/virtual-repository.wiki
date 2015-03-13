@@ -41,8 +41,8 @@ repo.discover(csv-codelist,sdmx-codelist).blocking();
 
 for (Asset a : repo) {
  ...a.name()...
-  a.properties().forEach({...});
-{
+ a.properties().forEach({...});
+}
 ```
 
 > **Q: What happens if one or more repositories fail?**
@@ -65,7 +65,10 @@ Future<Integer> future = repo.discover().(csv-codelist,sdmx-codelist).withoutBlo
 > ```java
 import static ....VirtualRepository.*;
 ...
-DiscoveryObserver observer = new DiscoverObserver(){...};
+DiscoveryObserver observer = new DiscoverObserver(){
+    public void onCompleted() {...}
+    public void onNext(Asset asset) {...}
+});
 ...
 repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
 ```
@@ -76,11 +79,10 @@ repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
 >Observable<Asset> rxobservable = Observable.create(
 >
 >          rxobserver->{
->  
 >                repo.discover().(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {
                              
 >                    public void onCompleted() { rxobserver.onCompleted();}
->                    public onNext(Collection<Asset> assets) {assets.forEach(rxobserver::onNext);}
+>                    public void onNext(Asset asset) {rxobserver.onNext(asset);}
 >	             });
 >          });
 ```

@@ -59,7 +59,7 @@ for (Asset a : repo) {
 > **A:** No, if you ask differently. This is a first option:
 
 > ```java
-Future<Integer> future = repo.discover().(csv-codelist,sdmx-codelist).withoutBlocking();
+Future<Integer> future = repo.discover(csv-codelist,sdmx-codelist).withoutBlocking();
 ```
 > you can now keep going about your business and wait for the output later, when you are ready for it.
 
@@ -73,7 +73,7 @@ DiscoveryObserver observer = new DiscoverObserver(){
     public void onNext(Asset asset) {...}
 });
 ...
-repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
+repo.discover(csv-codelist,sdmx-codelist).notifying(observer);
 ```
 
 > This is a good starting point to enter into a full-blown "reactive" programming paradigm, e.g. by bridging to [Rxjava](https://github.com/ReactiveX/RxJava):
@@ -81,7 +81,7 @@ repo.discover().(csv-codelist,sdmx-codelist).notifying(observer);
 >```java
 Observable<Asset> rxobservable = Observable.create(
       rxobserver->{
-          repo.discover().(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {   
+          repo.discover(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {   
             
 >              public void onCompleted() { rxobserver.onCompleted();}
              public void onNext(Asset a) {rxobserver.onNext(a);}
@@ -99,7 +99,7 @@ Observable<Asset> rxobservable = Observable.create(
 > ```java
 import static java.time.Duration.*;
 ...
-repo.discover().(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
+repo.discover(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
 ```
 > the timeout is a maximum idle time, i.e. longest time in which no new assets are discovered. If that expires, discovery completes with whatever assets have come back so far. 
 
@@ -111,5 +111,14 @@ repo.discover().(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
 > ```java
 Repository repo1, repo2, ... ;
 ...
-repo.discover().(csv-codelist,sdmx-codelist).over(repo1,repo2,..)...;
+repo.discover(csv-codelist,sdmx-codelist).over(repo1,repo2,..)...;
+```
+
+> ---------------
+> **Q: Do I have always to specify the types I want to discover?**
+
+> **A:** Not necessarily. If you're happy working with any asset that the installed plugins can retrieve, then you can simply do:
+
+> ```java
+repo.discover()...;
 ```

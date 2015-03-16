@@ -1,6 +1,6 @@
-As it [discovers](Asset Discovery) relevant codelists, our [`Listman`](Application API) prepares a UI whereby users can browse assets and select them for import. 
+After [discovering](Asset Discovery) relevant codelists, our [`Listman`](Application API) application renders a UI whereby users can browse codelists and select them for import. 
 
-At that point, `Listman` can lookup the corresponding codelist with the `virtual-repository`:
+When one codelist is selected, `Listman` can look it up with the `virtual-repository`:
 
 ```java
 String id = ...retrieve identifier from user selection...

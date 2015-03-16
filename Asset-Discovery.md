@@ -122,3 +122,5 @@ repo.discover(csv-codelist,sdmx-codelist).over(repo1,repo2,..)...;
 > ```java
 repo.discover()...;
 ```
+
+> This may work if your application handles very generically anything that is thrown at it, or if you've installed plugins that can only handle what you can handle.

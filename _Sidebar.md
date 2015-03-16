@@ -5,5 +5,5 @@
  * [Dependencies](Application Dependencies)
  * [Initialisation](Initialisation)
  * [Discovery](Asset Discovery)
- * [Retrieval](Content Retrieval)
+ * [Retrieval](Asset Retrieval)
  * [Publication](Content Publication)

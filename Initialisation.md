@@ -36,7 +36,15 @@ This is also the time when plugins provide one or more repositories to the `virt
 
 >* `Listman` also takes hints from their users and exclude, permanently or temporarily, some SDMX Registries.  
 
-> These are of course advanced application scenarios., though not that far-fetched. 
+> There are also other factory methods that start with known repositories, rather than those found scanning the classpath: 
+
+> ```java
+Repository repo1,repo2, ... ;
+...
+VirtualRepository virtualrepo = repositoryWith(repo1,repo2,...);
+```
+
+> These are of course advanced application scenarios, though not that far-fetched. 
 
 >-------------
 

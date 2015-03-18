@@ -103,7 +103,7 @@ repo.discover(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
 ```
 > the timeout is a maximum idle time, i.e. longest time in which no new assets are discovered. If that expires, discovery completes with whatever assets have come back so far. 
 
-> > Timeouts are honoured in `blocking()` and `notifying()` modes. If you go `withoutBlocking()`, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead.
+> Timeouts are honoured in `blocking()` and `notifying()` modes, in both cases with a `java.util.concurrent.TimeoutException`. If you go `withoutBlocking()`, however, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead, and deal there with the `TimeoutException`.
 
 > ---------------
 > **Q: Can I restrict further the target repositories?**

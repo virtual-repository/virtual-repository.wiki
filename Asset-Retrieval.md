@@ -18,6 +18,8 @@ In our case, let us imagine that both our [`virtual-acme`](Initialisation) and [
 Table table = repo.retrieve(selected).as(Table.class).blocking();
 ```
 
+Now `Listman` can feed the `Table` to its codelist import wizard module.
+
 Sadly, it is not always the case that all installed plugins support the same content API. For example, if our [`virtual-registry`](Initialisation) plugin supports only a `CodelistBean` API from some famous third-party library, retrieval becomes a bit more convoluted:
 
 ```java
@@ -32,4 +34,4 @@ else
 
 ```
 
-Then it's up to `Listman` to reconcile the two APIs with its codelist import requirements.
+It's now up to `Listman` to reconcile the two APIs with its processing requirements. Keeping up with the example above, it maybe that `Listman` feeds the APIs to different import wizard modules, each of which has been engineered around the peculiarities of the API. It may also be that `Listman` wants to convert `CodelistBan` to `Table` (or vice-versa) and work thereafter only with `Table`.

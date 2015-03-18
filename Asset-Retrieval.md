@@ -70,6 +70,31 @@ repo.retrieve(selected).as(Table.class).timeout(Duration.ofSeconds(10))...;
 
 > Timeouts are honoured in `blocking()` and `notifying()` modes, in both cases with a `java.util.concurrent.TimeoutException`. If you go `withoutBlocking()`, however, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead, and deal there with the `TimeoutException`.
 
-> **Q: Can I decide how long to wait for content?**
+> **Q: Can the `virtual-repository` help with conversion with content APIs?**
 
- > **A:** Yes, again like [discovery](Asset Discovery), you can specify non-default timeouts:
+> **A:** It cannot help you implement it, but it can execute it for you to make your code simpler. For example. `Listman` may implement a conversion `CodelistBean`->`Table` as follows:
+
+```java
+import static  ....VR.*
+...
+Transform<CodelistBean,Table> bean2table = transform(sdmx-codelist)
+                                          .from(CodelistBean.class)
+                                          .to(Table.class)
+                                          .with(bean-> {....conversion code...});
+```
+
+> then it may "register" it as follows:
+
+>```java
+import static  ....VR.*
+...
+repo.transforms().add(bean2table);
+``` 
+
+> now `Listman` has "taught" the `virtual-repository` how to transform between the two APIs on its behalf. Retrieval for `Listman` is now simple again:
+
+```java
+Table table = repo.retrieve(selected).as(Table.class)...;
+```
+
+> this is of course an advanced topic. The `Transform` mechanism is primarily intended for [extensions and plugins](Applications, Plugins, and Extensions) to simplify your task. You can use to same mechanism and extend the `virtual-repository` yourself whenever the support you find does not stretch far enough.

@@ -1,4 +1,4 @@
-After it has [discovered](Asset Discovery) all the relevant codelists, our [`Listman`](Application API) application can build some UI that allows users to browse the codelists and select one for import. 
+After it has [discovered](Asset Discovery) all the relevant codelists, our hypothetical [`Listman`](Application API) application can build some UI that allows users to browse codelists and select them for import. 
 
 When one codelist is selected, `Listman` can look it up with the `virtual-repository`:
 
@@ -8,11 +8,11 @@ String id = ...retrieve identifier from user selection...
 Asset selected = repo.lookup(id);
 ```
 
-Asset in hand, `Listman` can ask the `virtual-repository` to retrieve its content in some [content API](Domain Concept). Which API should that be? Ideally whatever API `Listman` wants to work with, provided that it "makes sense" for codelists and that it is supported by the `virtual-repository`.
+Asset in hand, `Listman` can go back to the `virtual-repository` and ask to retrieve its content in some [content API](Domain Concept). Which API should that be? Ideally whatever API `Listman` wants to work with, provided that it is supported by the `virtual-repository`.
 
-Here's a key concept now. Out of the box, the `virtual-repository` does not support any content API. Content APIs are typically _defined_ by extensions, and must be supported by the plugin that discovered the asset and that will be asked to retrieve its content from that same repository. 
+Here's a key concept now: out of the box, the `virtual-repository` does not support any content API. Content APIs are supported by the plugin that discovered the asset and that will be asked to retrieve its content. 
 
-In our case, let us imagine that our [`virtual-tabular`](Initialisation) extension defines a `Table` API for codelists, and that both our [`virtual-acme`](Initialisation) and [`virtual-registry`](Initialisation) plugins support it. Then content retrieval can be as simple as follows:
+In our case, let us imagine that both our [`virtual-acme`](Initialisation) and [`virtual-registry`](Initialisation) plugins support the same hypothetical API, say `Table`. Then content retrieval can be as simple as follows:
 
 ```java
 Table table = repo.retrieve(selected).as(Table.class).blocking();
@@ -28,7 +28,7 @@ else if (repo.canRetrieve(selected).as(CodelistBean.class) {
 ....repo.retrieve(selected).as(CodelistBean.class)...;
 }
 else
- throw new RuntimeException("cannot retrieve codelist with one with supported API!");
+ throw new RuntimeException("cannot retrieve codelist with one of the supported API!");
 
 ```
 

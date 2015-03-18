@@ -34,4 +34,38 @@ else
 
 ```
 
-It's now up to `Listman` to reconcile the two APIs with its processing requirements. Keeping up with the example above, it maybe that `Listman` feeds the APIs to different import wizard modules, each of which has been engineered around the peculiarities of the API. It may also be that `Listman` wants to convert `CodelistBan` to `Table` (or vice-versa) and work thereafter only with `Table`.
+It's now up to `Listman` to reconcile the two APIs with its processing requirements. It may be that `Listman` feeds the APIs to different import wizard modules engineered around the peculiarities of each API. Or it may be that `Listman` wants to convert `CodelistBan` to `Table` (or vice-versa) and work thereafter only with `Table`.
+
+ > **Q: Do I really need to block for content?**
+
+ > **A:** No, like [discovery](Asset Discovery), retrieval can be asynchronous. You have the usual option to "pull" the content when you're ready, e.g.:
+
+>```java
+Future<Table> future = repo.retrieve(selected).as(Table.class).withoutBlocking();
+...
+
+>...future.get()....
+```
+
+> or you can have content "pushed" to your observer:
+
+>```java
+import static ....VirtualRepository.*;
+...
+RetrievalObserver<Table> observer = new RetrievalObserver<Table>(){
+    public void onError(Throwable error) {...}
+    public void onSuccess(Table table) {...}
+});
+...
+repo.retrieve(selected).as(Table.class).notifying(observer);
+```
+
+ > **Q: Can I decide how long I should wait for content?**
+
+ > **A:** Yes, again like [discovery](Asset Discovery), you can specify non-default timeouts:
+
+>```java
+repo.retrieve(selected).as(Table.class).timeout(Duration.ofSeconds(10))...;
+```
+
+> Timeouts are honoured in `blocking()` and `notifying()` modes. If you go `withoutBlocking()`, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead.

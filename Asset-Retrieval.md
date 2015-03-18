@@ -60,7 +60,7 @@ RetrievalObserver<Table> observer = new RetrievalObserver<Table>(){
 repo.retrieve(selected).as(Table.class).notifying(observer);
 ```
 
- > **Q: Can I decide how long I should wait for content?**
+ > **Q: Can I decide how long to wait for content?**
 
  > **A:** Yes, again like [discovery](Asset Discovery), you can specify non-default timeouts:
 
@@ -68,4 +68,8 @@ repo.retrieve(selected).as(Table.class).notifying(observer);
 repo.retrieve(selected).as(Table.class).timeout(Duration.ofSeconds(10))...;
 ```
 
-> Timeouts are honoured in `blocking()` and `notifying()` modes. If you go `withoutBlocking()`, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead.
+> Timeouts are honoured in `blocking()` and `notifying()` modes, in both cases with a `java.util.concurrent.TimeoutException`. If you go `withoutBlocking()`, however, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead, and deal there with the `TimeoutException`.
+
+> **Q: Can I decide how long to wait for content?**
+
+ > **A:** Yes, again like [discovery](Asset Discovery), you can specify non-default timeouts:

@@ -8,3 +8,4 @@
  * [Retrieval](Asset Retrieval)
  * [Publication](Content Publication)
 * [**Plugin API**](Plugin API)
+* [**Extension API**](Extension API)

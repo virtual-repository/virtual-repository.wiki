@@ -22,7 +22,7 @@ import static ...VR.*;
 String targetId = "....id of selected target...";
 Repository target = repo.repositories.lookup(targetId);
 
-Asset newasset = asset().name("..").of(csv-codelist).in(target);
+Asset newasset = asset().name("..").of(csv_codelist).in(target);
 ```
 
 The next step is to prepare the codelist *content* for publication. For `Listman`, this means to convert its own internal data model of codelists into a content API that the `virtual-repository` supports.

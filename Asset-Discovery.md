@@ -8,17 +8,17 @@ Now that [`Listman`](Application API) has [initialised](Initialisation) the `vir
 import static  ....Tabular.*
 import static ....Sdmx.*
 ...
-repo.discover(csv-codelist,sdmx-codelist).blocking();
+repo.discover(csv_codelist,sdmx_codelist).blocking();
 ```
 
-`csv-codelist` and `sdmx-codelist` are static constants for the two types. They tell the `virtual-repository` to target only repositories that can disseminate them. The `virtual-repository` finds the plugins that handle those repositories, and tells them to go there and fetch the assets. 
+`csv_codelist` and `sdmx_codelist` are static constants for the two types. They tell the `virtual-repository` to target only repositories that can disseminate them. The `virtual-repository` finds the plugins that handle those repositories, and tells them to go there and fetch the assets. 
 
 > The `virtual-repository` parallelises discovery across its plugins. 
 
 The invocation returns with the number of newly discovered assets, in case it's worth showing to user or acting upon in some other way: 
 
 ```java
-int newAssets = repo.discover(csv-codelist,sdmx-codelist).blocking();
+int newAssets = repo.discover(csv_codelist,sdmx_codelist).blocking();
 ```
 
 The assets themselves remain instead _inside_ the `VirtualRepository` instance. `Listman` can pull them out with a loop:
@@ -37,7 +37,7 @@ or as a stream:
 `Asset` instances have identifiers, names and zero or uniquely named properties. `Listman` extracts this information and builds the UI that users browse to select codelists for import, e.g.:
 
 ```java
-repo.discover(csv-codelist,sdmx-codelist).blocking();
+repo.discover(csv_codelist,sdmx_codelist).blocking();
 
 for (Asset a : repo) {
 
@@ -59,7 +59,7 @@ for (Asset a : repo) {
 > **A:** No, if you ask differently. This is a first option:
 
 > ```java
-Future<Integer> future = repo.discover(csv-codelist,sdmx-codelist).withoutBlocking();
+Future<Integer> future = repo.discover(csv_codelist,sdmx_codelist).withoutBlocking();
 ```
 > you can now keep going about your business and wait for the output later, when you are ready for it.
 
@@ -73,7 +73,7 @@ DiscoveryObserver observer = new DiscoverObserver(){
     public void onNext(Asset asset) {...}
 });
 ...
-repo.discover(csv-codelist,sdmx-codelist).notifying(observer);
+repo.discover(csv_codelist,sdmx_codelist).notifying(observer);
 ```
 
 > This is a good starting point to enter into a full-blown "reactive" programming paradigm, e.g. by bridging to [Rxjava](https://github.com/ReactiveX/RxJava):
@@ -81,7 +81,7 @@ repo.discover(csv-codelist,sdmx-codelist).notifying(observer);
 >```java
 Observable<Asset> rxobservable = Observable.create(
       rxobserver->{
-          repo.discover(csv-codelist,sdmx-codelist).notifying(new DiscoveryObserver() {   
+          repo.discover(csv_codelist,sdmx_codelist).notifying(new DiscoveryObserver() {   
             
 >              public void onCompleted() { rxobserver.onCompleted();}
              public void onNext(Asset a) {rxobserver.onNext(a);}
@@ -99,7 +99,7 @@ Observable<Asset> rxobservable = Observable.create(
 > ```java
 import static java.time.Duration.*;
 ...
-repo.discover(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
+repo.discover(csv_codelist,sdmx_codelist).timeout(ofSeconds(10))...;
 ```
 > the timeout is a maximum idle time, i.e. longest time in which no new assets are discovered. If that expires, discovery completes with whatever assets have come back so far. 
 
@@ -113,7 +113,7 @@ repo.discover(csv-codelist,sdmx-codelist).timeout(ofSeconds(10))...;
 > ```java
 Repository repo1, repo2, ... ;
 ...
-repo.discover(csv-codelist,sdmx-codelist).over(repo1,repo2,..)...;
+repo.discover(csv_codelist,sdmx_codelist).over(repo1,repo2,..)...;
 ```
 
 > ---------------

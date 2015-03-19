@@ -7,3 +7,4 @@
  * [Discovery](Asset Discovery)
  * [Retrieval](Asset Retrieval)
  * [Publication](Content Publication)
+* [**Plugin API**](Plugin API)

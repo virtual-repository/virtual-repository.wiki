@@ -77,7 +77,7 @@ repo.retrieve(selected).as(Table.class).timeout(Duration.ofSeconds(10))...;
 ```java
 import static  ....VR.*
 ...
-Transform<CodelistBean,Table> bean2table = transform(sdmx-codelist)
+Transform<CodelistBean,Table> bean2table = transform(sdmx_codelist)
                                           .from(CodelistBean.class)
                                           .to(Table.class)
                                           .with(bean-> {....conversion code...});

@@ -70,9 +70,9 @@ repo.retrieve(selected).as(Table.class).timeout(Duration.ofSeconds(10))...;
 
 > Timeouts are honoured in `blocking()` and `notifying()` modes, in both cases with a `java.util.concurrent.TimeoutException`. If you go `withoutBlocking()`, however, any timeout you may have set is ignored. In these cases, use the "poll"-like overload of `Future.get()` instead, and deal there with the `TimeoutException`.
 
-> **Q: Can the `virtual-repository` help with conversion with content APIs?**
+> **Q: Can I get some help with conversion of content APIs?**
 
-> **A:** It cannot help you implement it, but it can execute it for you to make your code simpler. For example. `Listman` may implement a conversion `CodelistBean`->`Table` as follows:
+> **A:** The `virtual-repository` cannot help you implement conversions, but it can execute them on your behalf if this makes your code simpler. For example. `Listman` may implement a conversion `CodelistBean`->`Table` as follows:
 
 ```java
 import static  ....VR.*
@@ -91,7 +91,7 @@ import static  ....VR.*
 repo.transforms().add(bean2table);
 ``` 
 
-> now `Listman` has "taught" the `virtual-repository` how to transform between the two APIs on its behalf. Retrieval for `Listman` is now simple again:
+> now `Listman` has "taught" the `virtual-repository` how to transform between the two APIs on its behalf. Case-based programming is no longer needed and retrieval can return to its simplest form:
 
 ```java
 Table table = repo.retrieve(selected).as(Table.class)...;

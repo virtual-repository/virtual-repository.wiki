@@ -6,6 +6,6 @@
  * [Initialisation](Initialisation)
  * [Discovery](Asset Discovery)
  * [Retrieval](Asset Retrieval)
- * [Publication](Content Publication)
+ * [Publication](Asset Publication)
 * [**Plugin API**](Plugin API)
 * [**Extension API**](Extension API)
